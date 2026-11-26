@@ -1,0 +1,13 @@
+LICENSE PLACEHOLDER
+
+Copyright (c) 2026 Varsha / RainWaterHarvesting2.0 Contributors
+
+TODO: Replace this placeholder with your chosen open-source license before the
+first public release (for example: MIT, Apache-2.0, or AGPL-3.0).
+
+Note on data and assets:
+- Code license applies to source code in apps/, packages/, scripts/, and iot/.
+- Open datasets referenced in data/catalog/ retain their respective upstream
+  licences (e.g., ODbL, CC-BY-4.0, GODL-India).
+- 3D models, textures, and audio in assets/ must record individual licence
+  attribution in assets/README.md.

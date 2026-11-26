@@ -1,0 +1,38 @@
+-- =============================================================================
+-- Migration 0001: Extensions, Profiles, and Audit Log (Phase 0 Plan Only)
+-- =============================================================================
+-- NOTE: Empty skeleton migration. Uncomment and refine DDL in Phase 1.
+--
+-- Extensions to enable:
+--   - postgis
+--   - pgcrypto
+--
+-- Table: public.profiles
+--   - id                uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE
+--   - role              text NOT NULL CHECK (role IN ('citizen','rwa','campus','farmer','business','municipal','ngo','admin'))
+--   - display_name      text
+--   - phone_e164        text UNIQUE
+--   - preferred_locale  text NOT NULL DEFAULT 'en' CHECK (preferred_locale IN ('en','hi','mr'))
+--   - dpdp_consent_at   timestamptz NOT NULL
+--   - dpdp_consent_ver  text NOT NULL
+--   - deletion_req_at   timestamptz
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   - updated_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan:
+--     - ENABLE ROW LEVEL SECURITY
+--     - Users can SELECT/UPDATE only their own row (auth.uid() = id).
+--     - Admins can SELECT for moderation/support; all admin actions logged to audit_log.
+--
+-- Table: public.audit_log
+--   - id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--   - actor_id          uuid REFERENCES public.profiles(id)
+--   - actor_role        text NOT NULL
+--   - action            text NOT NULL (e.g. 'business.verify', 'profile.delete', 'bylaw.publish')
+--   - target_table      text NOT NULL
+--   - target_id         text NOT NULL
+--   - metadata          jsonb NOT NULL DEFAULT '{}'::jsonb
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan:
+--     - ENABLE ROW LEVEL SECURITY
+--     - Append-only via SECURITY DEFINER triggers/functions; SELECT restricted to admins.
+-- =============================================================================

@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+.turbo
+pnpm-lock.yaml
+data/raw
+data/processed
+01_project_and_folder_structure_prompt.md

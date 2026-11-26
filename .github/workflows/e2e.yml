@@ -1,0 +1,16 @@
+name: E2E & Visual Tests (Skeleton)
+
+on:
+  workflow_dispatch:
+  # Enable on pull_request in Phase 1 once Playwright tests are added to apps/web/tests/
+
+jobs:
+  e2e-placeholder:
+    name: Playwright E2E Placeholder (Phase 1+)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Placeholder notice
+        run: echo "Playwright E2E and 3D visual tests will be wired here in Phase 1/2."

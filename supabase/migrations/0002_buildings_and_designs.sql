@@ -1,0 +1,44 @@
+-- =============================================================================
+-- Migration 0002: Buildings and RWH Designs (Phase 0 Plan Only)
+-- =============================================================================
+-- NOTE: Empty skeleton migration. Uncomment and refine DDL in Phase 1.
+--
+-- Table: public.buildings
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - owner_id          uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE
+--   - label             text
+--   - building_use      text NOT NULL CHECK (building_use IN ('home','apartment_rwa','school','office','farm','other'))
+--   - centroid          geography(Point, 4326) NOT NULL
+--   - roof_polygon      geography(Polygon, 4326)
+--   - roof_area_m2      numeric(10,2) NOT NULL CHECK (roof_area_m2 > 0)
+--   - roof_type         text NOT NULL CHECK (roof_type IN ('flat_rcc','sloped_tile','metal_sheet','asbestos_other','mixed'))
+--   - floors            smallint DEFAULT 1
+--   - ward_code         text
+--   - district_code     text
+--   - state_code        text
+--   - privacy_level     text NOT NULL DEFAULT 'private' CHECK (privacy_level IN ('private','ward_aggregated','public_campus'))
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   - updated_at        timestamptz NOT NULL DEFAULT now()
+--   Indexes: GIST(centroid), GIST(roof_polygon), (owner_id), (district_code, ward_code)
+--   RLS Plan:
+--     - ENABLE ROW LEVEL SECURITY (DPDP Act 2023: precise home coordinates are private by default)
+--     - Owners can CRUD their own buildings.
+--     - Businesses see a building's geometry ONLY when linked to an active quote_request sent to them.
+--     - Public maps NEVER query this table directly; they read impact_aggregates.
+--
+-- Table: public.designs
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - building_id       uuid NOT NULL REFERENCES public.buildings(id) ON DELETE CASCADE
+--   - owner_id          uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE
+--   - engine_version    text NOT NULL (semver of @varsha/rwh-engine)
+--   - inputs_json       jsonb NOT NULL
+--   - results_json      jsonb NOT NULL (yield, tank balance, recharge sizing, BOM, cost, explanations)
+--   - data_versions     jsonb NOT NULL (map of dataset_id -> version used for provenance)
+--   - scene_layout_json jsonb (3D placed components: gutters, first-flush, filter, tank, pit)
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   - updated_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan:
+--     - ENABLE ROW LEVEL SECURITY
+--     - Owners can CRUD their own designs.
+--     - Matched businesses can SELECT a design snapshot referenced by their quote_request.
+-- =============================================================================

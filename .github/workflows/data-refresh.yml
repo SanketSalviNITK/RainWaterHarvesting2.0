@@ -1,0 +1,23 @@
+name: Data Refresh (Skeleton)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Dataset slug from data/catalog/ (or 'all')"
+        required: true
+        default: "all"
+  # Enable schedule in Phase 1+ once ETL pipelines in data/pipelines/ are active:
+  # schedule:
+  #   - cron: "0 2 1 * *" # Monthly on the 1st at 02:00 UTC
+
+jobs:
+  validate-catalog:
+    name: Validate Data Catalog (Phase 0 Skeleton)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify catalog template exists
+        run: test -f data/catalog/_template.yaml

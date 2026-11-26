@@ -1,0 +1,43 @@
+-- =============================================================================
+-- Migration 0005: IoT Sensors & Anonymised Impact Aggregates (Phase 0 Plan Only)
+-- =============================================================================
+-- NOTE: Empty skeleton migration. Uncomment and refine DDL in Phase 4.
+--
+-- Table: public.sensors
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - building_id       uuid NOT NULL REFERENCES public.buildings(id) ON DELETE CASCADE
+--   - owner_id          uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE
+--   - device_uid        text NOT NULL UNIQUE
+--   - sensor_model      text NOT NULL DEFAULT 'esp32_ultrasonic_v1'
+--   - tank_height_cm    numeric(6,2) NOT NULL
+--   - tank_capacity_l   numeric(12,2) NOT NULL
+--   - ingest_key_hash   text NOT NULL (hashed per-device token)
+--   - last_seen_at      timestamptz
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; owner CRUD only; Edge Function verifies ingest_key_hash.
+--
+-- Table: public.sensor_readings
+--   - id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--   - sensor_id         uuid NOT NULL REFERENCES public.sensors(id) ON DELETE CASCADE
+--   - recorded_at       timestamptz NOT NULL
+--   - distance_cm       numeric(6,2) NOT NULL
+--   - fill_pct          numeric(5,2) NOT NULL CHECK (fill_pct BETWEEN 0 AND 100)
+--   - volume_litres     numeric(12,2) NOT NULL
+--   - battery_mv        integer
+--   - rssi_dbm          integer
+--   Indexes: (sensor_id, recorded_at DESC)
+--   RLS Plan: ENABLE RLS; SELECT only by sensor owner; INSERT only via iot-ingest Edge Function.
+--
+-- Table: public.impact_aggregates
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - geo_level         text NOT NULL CHECK (geo_level IN ('ward','city','block','district','state'))
+--   - geo_code          text NOT NULL
+--   - period_month      date NOT NULL (first day of month)
+--   - installation_cnt  integer NOT NULL DEFAULT 0 (k-anonymity threshold applied before public display)
+--   - est_litres_saved  bigint NOT NULL DEFAULT 0
+--   - est_co2_kg_saved  numeric(12,2) NOT NULL DEFAULT 0
+--   - geom              geography(MultiPolygon, 4326)
+--   - updated_at        timestamptz NOT NULL DEFAULT now()
+--   Indexes: UNIQUE(geo_level, geo_code, period_month), GIST(geom)
+--   RLS Plan: ENABLE RLS; public read-only (anonymised aggregates only, never individual homes); writes by scheduled job.
+-- =============================================================================

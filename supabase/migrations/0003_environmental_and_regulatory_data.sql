@@ -1,0 +1,63 @@
+-- =============================================================================
+-- Migration 0003: Environmental & Regulatory Reference Data (Phase 0 Plan Only)
+-- =============================================================================
+-- NOTE: Empty skeleton migration. Uncomment and refine DDL in Phase 1.
+--
+-- Table: public.rainfall_cache
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - grid_cell_id      text NOT NULL
+--   - district_code     text
+--   - centroid          geography(Point, 4326) NOT NULL
+--   - scenario          text NOT NULL CHECK (scenario IN ('normal','dry','wet','climate_2050'))
+--   - year_ref          smallint
+--   - daily_mm          real[] (365/366 daily rainfall values in mm)
+--   - monthly_mm        real[] (12 monthly totals in mm)
+--   - annual_mm         numeric(8,2) NOT NULL
+--   - dataset_version   text NOT NULL
+--   - fetched_at        timestamptz NOT NULL DEFAULT now()
+--   Indexes: GIST(centroid), UNIQUE(grid_cell_id, scenario, dataset_version)
+--   RLS Plan: ENABLE RLS; public read-only; writes restricted to ETL service role.
+--
+-- Table: public.groundwater_blocks
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - state_code        text NOT NULL
+--   - district_code     text NOT NULL
+--   - block_name        text NOT NULL
+--   - category          text NOT NULL CHECK (category IN ('safe','semi_critical','critical','over_exploited','saline'))
+--   - avg_water_depth_m numeric(6,2)
+--   - soil_infil_mm_hr  numeric(6,2)
+--   - recommended_mode  text NOT NULL CHECK (recommended_mode IN ('store','recharge','both'))
+--   - geom              geography(MultiPolygon, 4326) NOT NULL
+--   - dataset_version   text NOT NULL
+--   Indexes: GIST(geom), (state_code, district_code)
+--   RLS Plan: ENABLE RLS; public read-only; writes restricted to ETL service role.
+--
+-- Table: public.bylaws
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - jurisdiction_lvl  text NOT NULL CHECK (jurisdiction_lvl IN ('state','municipality','development_authority'))
+--   - state_code        text NOT NULL
+--   - city_or_ulb       text
+--   - version           text NOT NULL
+--   - effective_from    date NOT NULL
+--   - superseded_at     date
+--   - min_plot_area_m2  numeric(10,2)
+--   - rules_json        jsonb NOT NULL (structured conditions, required tank/pit specs, penalties)
+--   - source_doc_url    text NOT NULL
+--   - source_doc_title  text NOT NULL
+--   - verified_by       uuid REFERENCES public.profiles(id)
+--   RLS Plan: ENABLE RLS; public read-only; writes restricted to admin/data curators (audited).
+--
+-- Table: public.subsidies
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - state_code        text NOT NULL
+--   - city_or_ulb       text
+--   - scheme_name       text NOT NULL
+--   - benefit_type      text NOT NULL CHECK (benefit_type IN ('property_tax_rebate','capital_subsidy','water_tariff_rebate','loan_subvention'))
+--   - eligibility_json  jsonb NOT NULL
+--   - amount_or_pct     text NOT NULL
+--   - valid_from        date
+--   - valid_until       date
+--   - source_doc_url    text NOT NULL
+--   - is_active         boolean NOT NULL DEFAULT true
+--   RLS Plan: ENABLE RLS; public read-only; writes restricted to admin/data curators (audited).
+-- =============================================================================

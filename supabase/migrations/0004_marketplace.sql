@@ -1,0 +1,102 @@
+-- =============================================================================
+-- Migration 0004: Marketplace Entities (Phase 0 Plan Only)
+-- =============================================================================
+-- NOTE: Empty skeleton migration. Uncomment and refine DDL in Phase 3.
+--
+-- Table: public.businesses
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - owner_id          uuid NOT NULL REFERENCES public.profiles(id)
+--   - legal_name        text NOT NULL
+--   - trade_name        text NOT NULL
+--   - gst_number        text
+--   - udyam_number      text
+--   - verification_stat text NOT NULL DEFAULT 'pending' CHECK (verification_stat IN ('pending','verified','rejected','suspended'))
+--   - verified_at       timestamptz
+--   - verified_by       uuid REFERENCES public.profiles(id)
+--   - subscription_tier text NOT NULL DEFAULT 'free' (Phase 3+ monetization hook; no payments in Phase 1)
+--   - commission_bps    integer NOT NULL DEFAULT 0
+--   - portfolio_photos  text[] NOT NULL DEFAULT '{}'
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; public sees verified business profiles (minus private tax docs); owner edits own; admin verifies.
+--
+-- Table: public.business_services
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - business_id       uuid NOT NULL REFERENCES public.businesses(id) ON DELETE CASCADE
+--   - service_type      text NOT NULL CHECK (service_type IN ('installer','plumber','tank_maker','filter_maker','civil_contractor','consultant','maintenance'))
+--   - min_job_inr       integer
+--   RLS Plan: ENABLE RLS; public read for verified businesses; owner CRUD.
+--
+-- Table: public.service_areas
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - business_id       uuid NOT NULL REFERENCES public.businesses(id) ON DELETE CASCADE
+--   - label             text NOT NULL
+--   - area_geom         geography(MultiPolygon, 4326) NOT NULL
+--   Indexes: GIST(area_geom), (business_id)
+--   RLS Plan: ENABLE RLS; public read for spatial RFQ matching; owner CRUD.
+--
+-- Table: public.catalogue_items
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - business_id       uuid NOT NULL REFERENCES public.businesses(id) ON DELETE CASCADE
+--   - category          text NOT NULL CHECK (category IN ('tank','filter','first_flush','gutter','pipe','recharge_ring','pump','sensor'))
+--   - name              text NOT NULL
+--   - specs_json        jsonb NOT NULL DEFAULT '{}'::jsonb
+--   - unit_price_inr    numeric(12,2) NOT NULL CHECK (unit_price_inr >= 0)
+--   - unit              text NOT NULL
+--   - in_stock          boolean NOT NULL DEFAULT true
+--   RLS Plan: ENABLE RLS; public read for verified businesses; owner CRUD.
+--
+-- Table: public.quote_requests
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - requester_id      uuid NOT NULL REFERENCES public.profiles(id)
+--   - design_id         uuid NOT NULL REFERENCES public.designs(id)
+--   - target_biz_ids    uuid[] NOT NULL (explicit list of businesses permitted to view this lead)
+--   - notes             text
+--   - status            text NOT NULL DEFAULT 'open' CHECK (status IN ('open','quoted','awarded','cancelled','expired'))
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; requester sees own; businesses see ONLY rows where their business_id = ANY(target_biz_ids).
+--
+-- Table: public.quotes
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - quote_request_id  uuid NOT NULL REFERENCES public.quote_requests(id) ON DELETE CASCADE
+--   - business_id       uuid NOT NULL REFERENCES public.businesses(id)
+--   - line_items_json   jsonb NOT NULL
+--   - total_inr         numeric(12,2) NOT NULL CHECK (total_inr >= 0)
+--   - est_days          integer
+--   - warranty_months   integer
+--   - valid_until       date
+--   - status            text NOT NULL DEFAULT 'submitted' CHECK (status IN ('draft','submitted','accepted','declined','withdrawn'))
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; submitting business and RFQ requester only (businesses CANNOT see competitors' quotes).
+--
+-- Table: public.jobs
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - quote_id          uuid NOT NULL UNIQUE REFERENCES public.quotes(id)
+--   - requester_id      uuid NOT NULL REFERENCES public.profiles(id)
+--   - business_id       uuid NOT NULL REFERENCES public.businesses(id)
+--   - status            text NOT NULL DEFAULT 'requested' CHECK (status IN ('requested','surveyed','quoted','installing','done','cancelled'))
+--   - site_visit_at     timestamptz
+--   - completed_at      timestamptz
+--   - completion_photos text[] NOT NULL DEFAULT '{}'
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; visible only to requester, assigned business, and admin.
+--
+-- Table: public.job_events
+--   - id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+--   - job_id            uuid NOT NULL REFERENCES public.jobs(id) ON DELETE CASCADE
+--   - actor_id          uuid NOT NULL REFERENCES public.profiles(id)
+--   - event_type        text NOT NULL (status_change, chat_message, site_visit_booked, photo_uploaded)
+--   - payload_json      jsonb NOT NULL DEFAULT '{}'::jsonb
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; visible/insertable only by participants of the parent job.
+--
+-- Table: public.reviews
+--   - id                uuid PRIMARY KEY DEFAULT gen_random_uuid()
+--   - job_id            uuid NOT NULL UNIQUE REFERENCES public.jobs(id)
+--   - business_id       uuid NOT NULL REFERENCES public.businesses(id)
+--   - reviewer_id       uuid NOT NULL REFERENCES public.profiles(id)
+--   - rating            smallint NOT NULL CHECK (rating BETWEEN 1 AND 5)
+--   - comment           text
+--   - photos            text[] NOT NULL DEFAULT '{}'
+--   - created_at        timestamptz NOT NULL DEFAULT now()
+--   RLS Plan: ENABLE RLS; INSERT allowed ONLY by job requester when parent job.status = 'done'; public SELECT.
+-- =============================================================================
