@@ -1,0 +1,27 @@
+id: jjm-imis-rural-supply
+name: Jal Jeevan Mission (JJM) IMIS — Rural Piped Tap Water Supply Coverage
+publisher: Department of Drinking Water & Sanitation (DDWS), Ministry of Jal Shakti (NIC)
+need: [20]
+landing_url: https://ejalshakti.gov.in/
+access_url: "https://ejalshakti.gov.in/webapi (requires official DDWS registration/credentials; public dashboards viewable at ejalshakti.gov.in)"
+format: REST API (authenticated) / Dashboard summaries
+spatial_resolution: "Village / Habitation / District (rural India)"
+temporal_resolution: "Near-real-time / monthly updates"
+coverage:
+  area: "Rural India"
+  start: 2019
+  end: current
+licence:
+  name: "Government of India / NIC Portal Terms (NDSAP; automated bulk scraping restricted without DDWS authorization)"
+  url: https://ejalshakti.gov.in/
+  commercial_use: unclear
+  redistribution: unclear
+  derivative_works: unclear
+  attribution: "Source: Jal Jeevan Mission (IMIS), Department of Drinking Water & Sanitation, Ministry of Jal Shakti, Government of India."
+update_frequency: monthly
+size_estimate: "~50 MB village summary table (if API access granted)"
+quality_notes: "Tracks Functional Household Tap Connections (FHTC) in rural villages, but covers rural India only (not urban ULBs) and requires formal DDWS API onboarding. Keep as fallback/partnership target alongside WRI Aqueduct 4.0."
+pipeline_hint: "Request official DDWS/NIC API access or use verified data.gov.in district JJM snapshots when published under GODL."
+verified_on: "2026-11-26"
+verified_by: "web search verification of ejalshakti.gov.in IMIS webapi and DDWS registration requirements"
+status: fallback

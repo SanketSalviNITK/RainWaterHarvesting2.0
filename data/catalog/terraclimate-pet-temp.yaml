@@ -1,0 +1,27 @@
+id: terraclimate-pet-temp
+name: TerraClimate Monthly Potential Evapotranspiration (PET) & Temperature
+publisher: Climatology Lab, University of California Merced (Abatzoglou et al.)
+need: [26, 27]
+landing_url: https://www.climatologylab.org/terraclimate.html
+access_url: "https://www.climatologylab.org/terraclimate.html (open NetCDF / THREDDS & Planetary Computer)"
+format: NetCDF / COG
+spatial_resolution: "1/24° (~4 km)"
+temporal_resolution: monthly
+coverage:
+  area: "Global land (full India coverage)"
+  start: 1958
+  end: latest-annual-release
+licence:
+  name: "CC0 1.0 Universal (Public Domain)"
+  url: https://www.climatologylab.org/terraclimate.html
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Abatzoglou, J.T., Dobrowski, S.Z., Parks, S.A., & Hegewisch, K.C. (2018). TerraClimate, Scientific Data 5:170191 (CC0)."
+update_frequency: yearly
+size_estimate: "~150 MB clipped to India for 1991–2020 monthly PET, tmax, tmin"
+quality_notes: "Added missed needs (#26 Evaporation for open farm ponds/tanks, #27 Temperature/urban heat context). CC0 Public Domain allows unrestricted commercial use—unlike GLEAM and CGIAR-CSI PET, both of which restrict commercial usage without explicit permission."
+pipeline_hint: "Fetch 1991–2020 pet, tmax, tmin NetCDFs clipped to India -> compute monthly normals per LGD sub-district -> store Parquet (< 15 MB)."
+verified_on: "2026-11-26"
+verified_by: "web search verification of TerraClimate CC0 Public Domain licence vs GLEAM/CGIAR-CSI commercial restrictions"
+status: primary

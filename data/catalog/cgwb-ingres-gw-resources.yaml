@@ -1,0 +1,27 @@
+id: cgwb-ingres-gw-resources
+name: CGWB Dynamic Ground Water Resources of India (2024 Assessment / IN-GRES)
+publisher: Central Ground Water Board (CGWB), Ministry of Jal Shakti & IIT Hyderabad
+need: [12]
+landing_url: https://ingres.iith.ac.in/
+access_url: "https://ingres.iith.ac.in/ (public web GIS & PDF reports; formal bulk API/GIS layer access via CGWB helpdesk / NWIC)"
+format: GeoJSON / Shapefile / PDF / Web API (institutional)
+spatial_resolution: "Assessment unit (Block / Taluk / Mandal / Firka)"
+temporal_resolution: "Annual / biennial national assessment (latest: 2024)"
+coverage:
+  area: India
+  start: 2017
+  end: 2024
+licence:
+  name: "Government of India / Ministry of Jal Shakti Open Data Policy (GODL-aligned for published reports; automated API scraping restricted without NWIC/CGWB clearance)"
+  url: https://ingres.iith.ac.in/
+  commercial_use: unclear
+  redistribution: unclear
+  derivative_works: yes
+  attribution: "Source: Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India — Dynamic Ground Water Resources Assessment 2024 (IN-GRES)."
+update_frequency: yearly
+size_estimate: "~30–80 MB (polygons + block-level extraction attributes)"
+quality_notes: "Authoritative dataset for 'store' vs 'recharge' vs 'both' advice (Safe, Semi-Critical, Critical, Over-Exploited, Saline). Do NOT scrape private backend APIs; extract published annual assessment tables or request formal API/GeoJSON distribution via CGWB/NWIC."
+pipeline_hint: "Ingest annual block-level stage-of-extraction CSVs -> join to SOI/LGD sub-district/block polygons -> load into Supabase groundwater_blocks table."
+verified_on: "2026-11-26"
+verified_by: "web search verification of IN-GRES portal, CGWB 2024 report, and NWIC access process"
+status: primary

@@ -1,0 +1,27 @@
+id: rwh-bylaws-subsidies-india
+name: Curated Indian Municipal RWH Bylaws & Rebates (MBBL 2016, MH UDCPR/PMC, KA BWSSB)
+publisher: MoHUA, Maharashtra Urban Development / PMC, Karnataka BWSSB (curated by Varsha)
+need: [23]
+landing_url: https://mohua.gov.in/site/page/model-building-bye-laws.php
+access_url: "Official gazettes & municipal portals: https://mohua.gov.in/site/page/model-building-bye-laws.php, https://www.pmc.gov.in/, https://bwssb.karnataka.gov.in/ (manually structured into versioned JSON)"
+format: PDF / Gazette notifications (curated into versioned JSON/SQL bylaws & subsidies tables)
+spatial_resolution: "State & Urban Local Body (ULB) — starting with Maharashtra (UDCPR 2020, Pune PMC, Mumbai BMC) & Karnataka (Bengaluru BWSSB)"
+temporal_resolution: "Versioned by gazette effective_from / superseded_at dates"
+coverage:
+  area: "Phase 1: Maharashtra & Karnataka; Phase 2+: Top 50 Indian ULBs"
+  start: 2009
+  end: current
+licence:
+  name: "Public Statutory Law / Government Notifications (copyright-exempt statutory text in India under Copyright Act s.52(1)(q))"
+  url: https://mohua.gov.in/site/page/model-building-bye-laws.php
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: MoHUA MBBL 2016, Maharashtra UDCPR 2020, PMC Property Tax Circulars, and BWSSB Act Section 72A."
+update_frequency: "Quarterly review + community correction reports (.github/ISSUE_TEMPLATE/dataset_issue.md)"
+size_estimate: "< 2 MB structured JSON"
+quality_notes: "No centralized machine-readable bylaw/subsidy API exists in India. Verified Phase 1 rules: Maharashtra UDCPR 2020 mandates RWH for plots >= 300 m²; Pune PMC offers a 5% general property tax rebate for functional RWH; Bengaluru BWSSB Section 72A mandates RWH for new sites >= 1,200 sq.ft (post-2009) and existing sites >= 2,400 sq.ft (pre-2009) with sizing formula (Roof m² × 20 L + Paved m² × 10 L) and monthly penalties. Every rule record MUST link the official notification PDF and show a 'verify with local ULB' disclaimer."
+pipeline_hint: "Author structured JSON rules validated by @varsha/data-contracts -> seed into Supabase bylaws & subsidies tables with audit log."
+verified_on: "2026-11-26"
+verified_by: "web search verification of MoHUA MBBL 2016, Maharashtra UDCPR 2020, PMC 5% rebate, and BWSSB Section 72A rules"
+status: primary

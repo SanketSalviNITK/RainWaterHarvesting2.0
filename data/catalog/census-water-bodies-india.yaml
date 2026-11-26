@@ -1,0 +1,27 @@
+id: census-water-bodies-india
+name: First Census of Water Bodies (India)
+publisher: Ministry of Jal Shakti (DoWR, RD & GR) via data.gov.in
+need: [21]
+landing_url: https://data.gov.in
+access_url: "https://data.gov.in (also mirrored on AIKosh / IndiaAI under GODL)"
+format: CSV / XLSX
+spatial_resolution: "Village / Town / Block / District (with water body coordinates where recorded)"
+temporal_resolution: "Census snapshot (released 2023)"
+coverage:
+  area: "All India (2.42+ million ponds, tanks, lakes, reservoirs, water conservation schemes)"
+  start: 2018
+  end: 2023
+licence:
+  name: "Government Open Data License - India (GODL)"
+  url: https://data.gov.in/government-open-data-license-india
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: First Census of Water Bodies, Ministry of Jal Shakti, Government of India, via data.gov.in (GODL-India)."
+update_frequency: "Periodic (5-year Minor Irrigation / Water Bodies census cycle)"
+size_estimate: "~300–500 MB raw CSV across all states"
+quality_notes: "Rich inventory of ponds, tanks, percolation tanks, and check dams; coordinate accuracy varies and some urban water bodies lack exact lat/lon—validate coordinates fall inside stated district polygons before plotting."
+pipeline_hint: "Ingest state CSVs -> validate lat/lon against SOI district polygons -> generate PMTiles points layer of nearby ponds/recharge tanks."
+verified_on: "2026-11-26"
+verified_by: "web search verification of First Census of Water Bodies on data.gov.in and GODL licence"
+status: primary

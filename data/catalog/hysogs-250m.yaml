@@ -1,0 +1,27 @@
+id: hysogs-250m
+name: Global Hydrologic Soil Groups (HYSOGs250m) for Curve Number-Based Runoff Modeling
+publisher: Oak Ridge National Laboratory Distributed Active Archive Center (ORNL DAAC / NASA)
+need: [16]
+landing_url: https://doi.org/10.3334/ORNLDAAC/1566
+access_url: "https://search.earthdata.nasa.gov/ (free NASA Earthdata Login required; Global_Hydrologic_Soil_Group_1566.zip)"
+format: GeoTIFF
+spatial_resolution: "250 m"
+temporal_resolution: Static
+coverage:
+  area: "Global (full India coverage)"
+  start: 2018
+  end: 2018
+licence:
+  name: "NASA EOSDIS Open Data Policy (Public Domain / Unrestricted Commercial & Research Use)"
+  url: https://doi.org/10.3334/ORNLDAAC/1566
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Ross, C.W., Prihodko, L., Anchang, J., Kumar, S., Ji, W., & Hanan, N.P. (2018). HYSOGs250m, ORNL DAAC."
+update_frequency: static
+size_estimate: "~80 MB clipped to India COG"
+quality_notes: "Directly classifies soil into USDA Hydrologic Soil Groups (A, B, C, D and dual groups A/D–C/D) which map cleanly to indicative infiltration rates for recharge pit/trench sizing. Derived from SoilGrids; urban engineered fill soils are not captured—always advise a simple site percolation test before excavation."
+pipeline_hint: "Download GeoTIFF -> clip to India & convert to Cloud-Optimized GeoTIFF (COG) -> sample via apps/geo-api rasterio endpoint."
+verified_on: "2026-11-26"
+verified_by: "web search verification of ORNL DAAC Dataset 1566 DOI and NASA open-data policy"
+status: primary

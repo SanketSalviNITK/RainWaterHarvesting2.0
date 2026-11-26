@@ -1,0 +1,27 @@
+id: lgd-india-admin-codes
+name: Local Government Directory (LGD) Official Hierarchy & Codes
+publisher: Ministry of Panchayati Raj, Government of India (NIC)
+need: [6]
+landing_url: https://lgdirectory.gov.in/
+access_url: https://lgdirectory.gov.in/downloadDirectory.do
+format: CSV / XLS
+spatial_resolution: "State -> District -> Sub-district/Block -> Village & Urban Local Body (ULB)"
+temporal_resolution: "Continuous administrative updates"
+coverage:
+  area: India
+  start: 2011
+  end: current
+licence:
+  name: "Government Open Data License - India (GODL)"
+  url: https://data.gov.in/government-open-data-license-india
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: Local Government Directory (LGD), Ministry of Panchayati Raj, Government of India."
+update_frequency: quarterly
+size_estimate: "~40 MB uncompressed CSVs"
+quality_notes: "Authoritative relational backbone linking Census 2011 codes, IMD districts, CGWB blocks, and SOI polygons. Contains tabular hierarchy only (no geometries); must be joined spatially/by code to SOI shapefiles."
+pipeline_hint: "Fetch LGD CSV dumps (or automated civic mirrors) -> normalize hierarchy into Postgres lookup tables and DuckDB crosswalks."
+verified_on: "2026-11-26"
+verified_by: "web search verification of lgdirectory.gov.in download directory and GODL licence"
+status: primary

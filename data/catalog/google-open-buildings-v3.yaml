@@ -1,0 +1,27 @@
+id: google-open-buildings-v3
+name: Google Open Buildings v3 Polygons
+publisher: Google Research
+need: [8]
+landing_url: https://sites.research.google/open-buildings/
+access_url: "https://sites.research.google/open-buildings/ (Google Cloud Storage S2-cell CSVs & Source Cooperative GeoParquet)"
+format: CSV / GeoParquet
+spatial_resolution: "Individual building footprints with confidence score (0.65–1.0)"
+temporal_resolution: "Static v3 release (2023)"
+coverage:
+  area: "Global South including full India (urban & rural)"
+  start: 2023
+  end: 2023
+licence:
+  name: "Dual-licensed: CC-BY-4.0 OR ODbL v1.0 (user's choice)"
+  url: https://sites.research.google/open-buildings/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Google Open Buildings v3 (CC-BY-4.0)."
+update_frequency: "Irregular major releases"
+size_estimate: "~18–25 GB compressed for India"
+quality_notes: "Outstanding rural India coverage and includes per-polygon confidence scores (useful for flagging low-confidence roof outlines to users). Choosing CC-BY-4.0 avoids ODbL share-alike obligations if used standalone instead of Overture."
+pipeline_hint: "Filter confidence >= 0.70 (or show confidence badge in UI) -> ingest via DuckDB -> publish regional GeoParquet/PMTiles."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Google Open Buildings v3 India coverage and dual CC-BY-4.0/ODbL licence"
+status: fallback

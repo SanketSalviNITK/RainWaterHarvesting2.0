@@ -1,0 +1,27 @@
+id: soilgrids-250m
+name: SoilGrids 250m v2.0 (Sand, Silt, Clay, Bulk Density, Depth)
+publisher: ISRIC — World Soil Information
+need: [16]
+landing_url: https://www.soilgrids.org/
+access_url: "https://files.isric.org/soilgrids/latest/data/ (WebDAV anonymous access, COG/VRT)"
+format: GeoTIFF (COG / VRT)
+spatial_resolution: "250 m (6 depth intervals down to 200 cm)"
+temporal_resolution: Static
+coverage:
+  area: "Global (full India coverage)"
+  start: 2020
+  end: 2020
+licence:
+  name: "CC-BY-4.0 (Creative Commons Attribution 4.0 International)"
+  url: https://www.isric.org/about/data-policy
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "ISRIC — World Soil Information, SoilGrids 250m v2.0 (Poggio et al., 2021, CC-BY-4.0)."
+update_frequency: "Multi-year major releases"
+size_estimate: "~300–600 MB clipped to India for sand/silt/clay/bdod at 0–200 cm"
+quality_notes: "Enables pedotransfer estimation of saturated hydraulic conductivity (Ksat) for deeper recharge pits (1–2 m) where surface HYSOGs differs from subsoil texture (e.g., black cotton / Vertisol clay horizons in Maharashtra)."
+pipeline_hint: "Stream India bbox from ISRIC WebDAV VRTs -> compute 0–200 cm weighted texture & pedotransfer Ksat COG -> sample via apps/geo-api."
+verified_on: "2026-11-26"
+verified_by: "web search verification of ISRIC SoilGrids WebDAV URL and CC-BY-4.0 licence"
+status: fallback

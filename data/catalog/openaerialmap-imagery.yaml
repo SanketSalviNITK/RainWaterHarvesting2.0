@@ -1,0 +1,27 @@
+id: openaerialmap-imagery
+name: OpenAerialMap (OAM) / Open Imagery Network (OIN)
+publisher: Humanitarian OpenStreetMap Team (HOT) & Community Contributors
+need: [11]
+landing_url: https://openaerialmap.org/
+access_url: "https://api.openaerialmap.org/ (and AWS Open Data OIN buckets)"
+format: GeoTIFF (COG) / TMS / WMTS
+spatial_resolution: "0.05 m – 0.5 m (drone & open aerial)"
+temporal_resolution: "Opportunistic / on-contribution"
+coverage:
+  area: "Patchy global coverage (scattered pockets across Indian cities/villages)"
+  start: 2015
+  end: current
+licence:
+  name: "CC-BY-4.0 (Creative Commons Attribution 4.0 International)"
+  url: https://openaerialmap.org/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Imagery via OpenAerialMap / Open Imagery Network contributors (CC-BY-4.0)."
+update_frequency: continuous
+size_estimate: "Streamed tiles on demand"
+quality_notes: "One of the ONLY truly free, commercial-safe, sub-meter imagery sources, but coverage in India is very sparse. Esri World Imagery, EOX Sentinel-2 Cloudless, and ISRO Bhuvan all prohibit free commercial standalone usage. Pair OAM with vector-first building footprints + self-built Sentinel-2 10m context mosaic."
+pipeline_hint: "Query OAM metadata API by viewport bbox -> enable 'High-Res Aerial' layer automatically where tiles exist; otherwise display crisp vector roof footprints over Survey of India–compliant basemap."
+verified_on: "2026-11-26"
+verified_by: "web search verification of OpenAerialMap CC-BY-4.0 terms vs Esri/EOX commercial restrictions"
+status: fallback

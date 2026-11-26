@@ -1,0 +1,27 @@
+id: noaa-gfs-forecast
+name: NOAA Global Forecast System (GFS) 0.25° Precipitation Forecast
+publisher: National Oceanic and Atmospheric Administration (NOAA / NCEP)
+need: [4]
+landing_url: https://registry.opendata.aws/noaa-gfs-bdp-pds/
+access_url: "https://noaa-gfs-bdp-pds.s3.amazonaws.com/index.html (s3://noaa-gfs-bdp-pds, no AWS account needed)"
+format: GRIB2
+spatial_resolution: "0.25° (~25 km)"
+temporal_resolution: "3-hourly / 6-hourly up to 16 days ahead"
+coverage:
+  area: "Global (full India coverage)"
+  start: rolling-live
+  end: "16-day forecast horizon"
+licence:
+  name: "US Government Public Domain (No Restrictions)"
+  url: https://registry.opendata.aws/noaa-gfs-bdp-pds/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "NOAA National Centers for Environmental Prediction (NCEP) GFS."
+update_frequency: "Every 6 hours (00Z, 06Z, 12Z, 18Z)"
+size_estimate: "~5 MB per forecast run when byte-range reading APCP variable over India"
+quality_notes: "Free for commercial monsoon forecast alerts (unlike Open-Meteo's free tier); coarse for localized urban cloudbursts—use for 3–7 day pre-monsoon filter-cleaning and tank-drawdown nudges."
+pipeline_hint: "GitHub Action runs twice daily -> reads GRIB2 .idx byte ranges for APCP over India bbox -> aggregates 7-day forecast per district -> serves via Supabase."
+verified_on: "2026-11-26"
+verified_by: "web search verification of NOAA GFS AWS Open Data bucket URL and public-domain status"
+status: primary

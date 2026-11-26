@@ -1,0 +1,27 @@
+id: shrug-devdatalab
+name: SHRUG (Socioeconomic High-Resolution Rural-Urban Geographic Platform for India)
+publisher: Development Data Lab (DDL)
+need: [19]
+landing_url: https://www.devdatalab.org/shrug
+access_url: "https://www.devdatalab.org/shrug (open download for non-commercial/research use only)"
+format: CSV / Shapefile / GeoPackage
+spatial_resolution: "Village & Town (shrid consistent 1991–2011)"
+temporal_resolution: "1991–2011 (Census + SECC + nightlights)"
+coverage:
+  area: India
+  start: 1991
+  end: 2011
+licence:
+  name: "CC-BY-NC-SA 4.0 (Non-Commercial ShareAlike)"
+  url: https://www.devdatalab.org/shrug
+  commercial_use: no
+  redistribution: no
+  derivative_works: no
+  attribution: "Asher, Lunt, Matsuura, Novosad — Development Data Lab SHRUG (CC-BY-NC-SA 4.0)."
+update_frequency: periodic
+size_estimate: "~1–2 GB"
+quality_notes: "WARNING: Strictly Non-Commercial (CC-BY-NC-SA 4.0). Do NOT join or ship inside Varsha's commercial production platform unless a separate commercial licence is negotiated with Development Data Lab."
+pipeline_hint: "Exclude from production pipelines; use only for internal academic validation if needed."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Development Data Lab SHRUG CC-BY-NC-SA licence"
+status: research-only

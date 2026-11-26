@@ -1,0 +1,27 @@
+id: wri-aqueduct-4
+name: WRI Aqueduct 4.0 Water Risk Atlas (Baseline & Future Water Stress)
+publisher: World Resources Institute (WRI)
+need: [20]
+landing_url: https://www.wri.org/aqueduct
+access_url: "https://www.wri.org/data/aqueduct-global-maps-40-data (open CSV/GeoPackage/Shapefile & GitHub)"
+format: GeoPackage / Shapefile / CSV
+spatial_resolution: "HydroBASINS Level 6 sub-basins"
+temporal_resolution: "Baseline + 2030/2050/2080 projections"
+coverage:
+  area: "Global (full India coverage)"
+  start: 2023
+  end: 2080
+licence:
+  name: "CC-BY-4.0 (Creative Commons Attribution 4.0 International)"
+  url: https://www.wri.org/aqueduct
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "WRI Aqueduct 4.0 Water Risk Atlas, World Resources Institute (Kuzma et al., 2023, CC-BY-4.0)."
+update_frequency: "Multi-year (v4.0 released 2023)"
+size_estimate: "~50 MB clipped to India"
+quality_notes: "Provides commercial-safe baseline water stress, drought risk, and seasonal variability context for NGO/CSR prioritization and urban/rural risk cards; does not measure piped tap connections directly (see jjm-imis-rural-supply)."
+pipeline_hint: "Clip HydroBASINS Level 6 polygons to India -> join water stress scores to LGD blocks/districts -> load into Postgres."
+verified_on: "2026-11-26"
+verified_by: "web search verification of WRI Aqueduct 4.0 download channels and CC-BY-4.0 licence"
+status: primary

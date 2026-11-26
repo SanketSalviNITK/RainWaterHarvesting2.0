@@ -1,0 +1,27 @@
+id: gst-udyam-official-portals
+name: Official GST Taxpayer Search & Udyam MSME Verification Portals
+publisher: Goods and Services Tax Network (GSTN) & Ministry of MSME, Government of India
+need: [24]
+landing_url: https://services.gst.gov.in/
+access_url: "Manual web lookup: https://services.gst.gov.in/ & https://udyamregistration.gov.in/ (API Setu https://apisetu.gov.in/ requires entity onboarding & KYC approval; NO free bulk commercial REST API exists)"
+format: Web Portal (manual verification in Phase 3 MVP)
+spatial_resolution: "National business registries"
+temporal_resolution: Live
+coverage:
+  area: India
+  start: 2017
+  end: current
+licence:
+  name: "Official Government Portal Terms (Manual lookup permitted; automated scraping prohibited by WAF/ToS)"
+  url: https://services.gst.gov.in/
+  commercial_use: unclear
+  redistribution: no
+  derivative_works: no
+  attribution: "Verification cross-checked against official GSTN / Ministry of MSME Udyam public portals."
+update_frequency: real-time
+size_estimate: "On-demand manual verification during admin onboarding"
+quality_notes: "CRITICAL FINDING: Neither GSTN nor Udyam offers a free, unauthenticated bulk REST API for commercial startups. Scraping breaks ToS and fails CAPTCHA/WAF checks. Phase 3 Plan: Admin verifies applicant-uploaded GST/Udyam certificates manually on the official portals (audit-logged in audit_log); graduate to API Setu onboarding or a metered GSP/KYC API (~₹0.5–₹5/check) once onboarding volume exceeds ~50 businesses/month."
+pipeline_hint: "No ETL pipeline; integrated into apps/admin business verification workflow with DPDP consent and PII masking."
+verified_on: "2026-11-26"
+verified_by: "web search verification of services.gst.gov.in, udyamregistration.gov.in, and API Setu commercial access rules"
+status: primary

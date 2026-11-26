@@ -1,0 +1,27 @@
+id: overture-maps-places
+name: Overture Maps Foundation — Places Theme (POIs)
+publisher: Overture Maps Foundation
+need: [25]
+landing_url: https://overturemaps.org/
+access_url: "s3://overturemaps-us-west-2/release/latest/theme=places/ (AWS S3 / Azure Blob, no credentials required)"
+format: GeoParquet
+spatial_resolution: "Point POIs with names, categories, addresses, confidence scores"
+temporal_resolution: monthly
+coverage:
+  area: "Global (strong Indian urban & landmark POI coverage)"
+  start: 2023
+  end: current
+licence:
+  name: "CDLA-Permissive-2.0"
+  url: https://docs.overturemaps.org/attribution/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Overture Maps Foundation Places (CDLA-Permissive-2.0)."
+update_frequency: monthly
+size_estimate: "~500 MB GeoParquet clipped to India"
+quality_notes: "Permissive licence with zero viral share-alike obligations! Great for landmark-based searching (schools, housing societies, apartments) where Indian street-number geocoding is weak."
+pipeline_hint: "DuckDB S3 bbox filter for India -> filter confidence >= 0.6 -> index into self-hosted Pelias or Postgres pg_trgm search."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Overture Places CDLA-Permissive-2.0 licence"
+status: fallback

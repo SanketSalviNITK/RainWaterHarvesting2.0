@@ -1,0 +1,27 @@
+id: jrc-global-surface-water
+name: EC JRC Global Surface Water (GSW) Occurrence & Seasonality (30 m)
+publisher: European Commission Joint Research Centre (EC JRC) / Copernicus Programme
+need: [28]
+landing_url: https://global-surface-water.appspot.com/
+access_url: "https://global-surface-water.appspot.com/download (open GeoTIFF tiles; also AWS/GEE)"
+format: GeoTIFF
+spatial_resolution: "30 m"
+temporal_resolution: "Multi-decadal composite (1984–2021)"
+coverage:
+  area: "Global (full India coverage)"
+  start: 1984
+  end: 2021
+licence:
+  name: "Copernicus Open Access Policy (Free Commercial & Research Use with Attribution)"
+  url: https://global-surface-water.appspot.com/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: EC JRC / Google — Pekel et al. (2016), Nature 540:418–422."
+update_frequency: "Periodic multi-year releases"
+size_estimate: "~400 MB clipped to India for occurrence & seasonality COGs"
+quality_notes: "Added missed need (#28 Surface water / low-lying flood & waterlogging context). Commercial-safe (unlike ISRO Bhuvan Flood Hazard Atlas, whose ToS strictly prohibits commercial services without written DOS/NRSC approval). Detects perennial/seasonal waterlogging and nearby lakes/tanks, though dense urban flash-flooding under shadows is missed."
+pipeline_hint: "Download India occurrence & seasonality tiles -> convert to COG -> query proximity to seasonal waterlogging/floodplain in apps/geo-api to warn against unlined recharge pits in waterlogged zones."
+verified_on: "2026-11-26"
+verified_by: "web search verification of JRC GSW Copernicus Open Access commercial terms vs ISRO Bhuvan ToS"
+status: primary

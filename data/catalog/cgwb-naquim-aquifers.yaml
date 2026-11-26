@@ -1,0 +1,27 @@
+id: cgwb-naquim-aquifers
+name: CGWB NAQUIM Principal & Major Aquifer Systems of India
+publisher: Central Ground Water Board (CGWB) via India-WRIS / data.gov.in
+need: [15]
+landing_url: https://indiawris.gov.in/wris/#/geoSpatialData
+access_url: "https://indiawris.gov.in/wris/#/geoSpatialData & https://data.gov.in"
+format: Shapefile / GeoJSON
+spatial_resolution: "1:250,000 (national atlas) / 1:50,000 (NAQUIM block reports)"
+temporal_resolution: "Static hydrogeological mapping (updated per NAQUIM phase)"
+coverage:
+  area: India
+  start: 2012
+  end: current
+licence:
+  name: "Government Open Data License - India (GODL)"
+  url: https://data.gov.in/government-open-data-license-india
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: Central Ground Water Board (CGWB) NAQUIM / India-WRIS, Ministry of Jal Shakti, Government of India (GODL-India)."
+update_frequency: "Multi-year (as NAQUIM phases publish)"
+size_estimate: "~80–150 MB vector polygons"
+quality_notes: "Crucial for differentiating Deccan Trap basalt (Maharashtra, northern Karnataka — fracture-controlled recharge) from crystalline gneiss/granite (Bengaluru/southern Karnataka) and alluvial aquifers. National scale (1:250k) is indicative; site-level hydrogeological survey is still needed for deep recharge shafts."
+pipeline_hint: "Ingest aquifer polygons -> normalize 14 Principal Aquifer classes + transmissivity/yield bands -> store in PostGIS and PMTiles."
+verified_on: "2026-11-26"
+verified_by: "web search verification of India-WRIS geospatial downloads and GODL terms"
+status: primary

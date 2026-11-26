@@ -1,0 +1,27 @@
+id: imd-gridded-rainfall-0p25
+name: IMD High-Resolution Daily Gridded Rainfall (0.25°)
+publisher: India Meteorological Department (IMD), Climate Research and Services, Pune
+need: [1]
+landing_url: https://www.imdpune.gov.in/
+access_url: "https://www.imdpune.gov.in/ (open web download for research; commercial clearance requires written request to crs-cmpg@imd.gov.in)"
+format: NetCDF / Binary (.grd)
+spatial_resolution: "0.25° (~25–27 km)"
+temporal_resolution: daily
+coverage:
+  area: India
+  start: 1901
+  end: latest-annual-release
+licence:
+  name: "IMD Data Policy / Certificate of Undertaking (Research/Academic Open; Commercial Restricted)"
+  url: https://www.imdpune.gov.in/
+  commercial_use: no
+  redistribution: no
+  derivative_works: unclear
+  attribution: "India Meteorological Department (IMD), Pune; Pai et al. (2014), Mausam 65(1):1–18."
+update_frequency: yearly
+size_estimate: "~1.5–3 GB for 1901–present"
+quality_notes: "Gold standard for Indian monsoon totals (built from 6,955+ rain gauges, captures Western Ghats orography far better than global reanalyses), but standard IMD undertakings prohibit third-party redistribution or commercial use without written approval from Head, CRS, IMD Pune."
+pipeline_hint: "Use in research/validation benchmarks against CHIRPS v3.0; promote to primary ONLY after obtaining a written commercial MoU/clearance from crs-cmpg@imd.gov.in."
+verified_on: "2026-11-26"
+verified_by: "web search verification of IMD Pune gridded data policy and Certificate of Undertaking terms"
+status: research-only

@@ -1,0 +1,27 @@
+id: nasadem-30m
+name: NASADEM Merged DEM Global 1 arc-second (30 m)
+publisher: NASA Land Processes DAAC (LP DAAC)
+need: [17]
+landing_url: https://lpdaac.usgs.gov/products/nasadem_hgtv001/
+access_url: "https://search.earthdata.nasa.gov/ & https://opentopography.org/ (free NASA Earthdata Login)"
+format: GeoTIFF / HGT
+spatial_resolution: "30 m (1 arc-second)"
+temporal_resolution: "Static (reprocessed SRTM 2000)"
+coverage:
+  area: "Global (56°S–60°N, full India coverage)"
+  start: 2000
+  end: 2000
+licence:
+  name: "US Government Public Domain (Unrestricted Commercial & Research Use)"
+  url: https://lpdaac.usgs.gov/products/nasadem_hgtv001/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "NASA JPL (2020). NASADEM Merged DEM Global 1 arc second V001, NASA EOSDIS LP DAAC."
+update_frequency: static
+size_estimate: "~5 GB clipped to India"
+quality_notes: "Older acquisition (year 2000) than Copernicus GLO-30, so newly built urban developments are absent; serves as a clean Public Domain fallback if Copernicus S3 is unavailable."
+pipeline_hint: "Download India tiles -> build VRT/COG fallback layer."
+verified_on: "2026-11-26"
+verified_by: "web search verification of NASADEM LP DAAC / OpenTopography access and public-domain status"
+status: fallback

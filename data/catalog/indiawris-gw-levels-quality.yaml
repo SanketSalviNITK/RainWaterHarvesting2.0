@@ -1,0 +1,27 @@
+id: indiawris-gw-levels-quality
+name: India-WRIS Groundwater Level (DWLR & Manual) and Groundwater Quality
+publisher: National Water Informatics Centre (NWIC) & CGWB, Ministry of Jal Shakti
+need: [13, 14]
+landing_url: https://indiawris.gov.in/
+access_url: "https://indiawris.gov.in/ (Web GIS downloads & NWIC National Water Data Portal REST APIs)"
+format: CSV / JSON API / GeoJSON
+spatial_resolution: "Point observation wells (40,000+ CGWB & state piezometers/DWLRs)"
+temporal_resolution: "Quarterly (manual) to 6-hourly/daily (DWLR telemetry); annual for water quality"
+coverage:
+  area: India
+  start: 1996
+  end: current
+licence:
+  name: "Government Open Data License - India (GODL)"
+  url: https://data.gov.in/government-open-data-license-india
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: India-WRIS / National Water Informatics Centre (NWIC) & Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India (GODL-India)."
+update_frequency: "Quarterly (levels) / Annual (water quality)"
+size_estimate: "~200–500 MB across India well time series"
+quality_notes: "Well density varies across urban cores (especially dense apartments); seasonal pre-monsoon vs. post-monsoon depth to water table (mbgl) must be separated for recharge pit safety (avoid recharge where post-monsoon water table < 3 m or where salinity/fluoride/arsenic/nitrate exceeds BIS IS 10500 limits). Some NWIC endpoints work most reliably from Indian IPs."
+pipeline_hint: "Pull state/district well time series & quality parameters -> compute pre/post-monsoon median depth & contaminant warning flags per block/5km grid -> publish Parquet & PostGIS layers."
+verified_on: "2026-11-26"
+verified_by: "web search verification of India-WRIS modules, NWIC APIs, and GODL licence"
+status: primary

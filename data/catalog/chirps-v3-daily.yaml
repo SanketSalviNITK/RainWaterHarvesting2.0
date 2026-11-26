@@ -1,0 +1,27 @@
+id: chirps-v3-daily
+name: CHIRPS v3.0 Daily Gridded Precipitation
+publisher: Climate Hazards Center (CHC), UC Santa Barbara & USGS
+need: [1, 2]
+landing_url: https://www.chc.ucsb.edu/data/chirps3
+access_url: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/
+format: NetCDF / GeoTIFF (COG-convertible)
+spatial_resolution: "0.05° (~5.5 km)"
+temporal_resolution: daily
+coverage:
+  area: "Quasi-global (50°S–50°N, full India coverage)"
+  start: 1981
+  end: near-present
+licence:
+  name: "Public Domain / CC0 1.0 Universal (CC-BY-4.0 compatible)"
+  url: https://www.chc.ucsb.edu/data/chirps3
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Climate Hazards Center (CHC), UC Santa Barbara — CHIRPS v3.0 (Funk et al.)."
+update_frequency: "Monthly (final) / ~2-day preliminary lag"
+size_estimate: "~4–6 GB clipped to India for 1981–present daily NetCDF/Parquet"
+quality_notes: "Blends satellite IR cold-cloud duration with station data; can underestimate extreme orographic rainfall peaks in the Western Ghats and Northeast India compared to dense IMD gauge networks—benchmark against IMD 0.25° during validation."
+pipeline_hint: "Download annual India-clipped GeoTIFF/NetCDF via HTTPS -> xarray/DuckDB -> compute 1991–2020 normals, dry/normal/wet representative years, and grid-cell Parquet/Postgres rainfall_cache."
+verified_on: "2026-11-26"
+verified_by: "web search verification of UCSB CHC repository and licensing documentation"
+status: primary

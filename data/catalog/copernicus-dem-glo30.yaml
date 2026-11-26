@@ -1,0 +1,27 @@
+id: copernicus-dem-glo30
+name: Copernicus DEM GLO-30 (30 m Digital Elevation Model)
+publisher: European Space Agency (ESA) / Copernicus Programme
+need: [17]
+landing_url: https://registry.opendata.aws/copernicus-dem/
+access_url: "s3://copernicus-dem-30m/ (AWS S3 eu-central-1, --no-sign-request; also CDSE)"
+format: Cloud-Optimized GeoTIFF (COG)
+spatial_resolution: "30 m (1 arc-second)"
+temporal_resolution: "Static (TanDEM-X 2011–2015 acquisition)"
+coverage:
+  area: "Global (full India coverage)"
+  start: 2011
+  end: 2015
+licence:
+  name: "Copernicus DEM Free, Full and Open Licence (Commercial Use Permitted)"
+  url: https://registry.opendata.aws/copernicus-dem/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+update_frequency: "Annual minor bugfix releases"
+size_estimate: "~6–8 GB for India COGs (~1.2 GB for Maharashtra + Karnataka)"
+quality_notes: "Significantly cleaner vertical accuracy than SRTM/NASADEM across Indian hills (Western Ghats) and urban terrains; represents DSM (includes canopy/buildings), so use for site/campus slope and drainage direction rather than sub-meter gutter elevations."
+pipeline_hint: "Sync India 1°x1° COG tiles from S3 -> compute slope & flow direction COGs on-the-fly in apps/geo-api for farm ponds and campus runoff."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Copernicus DEM GLO-30 AWS S3 bucket and commercial licence"
+status: primary

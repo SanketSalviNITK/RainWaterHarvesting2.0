@@ -1,0 +1,27 @@
+id: india-post-pincodes
+name: All India Pincode Directory
+publisher: Department of Posts, Ministry of Communications, Government of India via data.gov.in
+need: [25]
+landing_url: https://data.gov.in
+access_url: "https://data.gov.in (search: All India Pincode Directory; CSV download / API)"
+format: CSV
+spatial_resolution: "Post office / 6-digit PIN code with district, state, and coordinates"
+temporal_resolution: Periodic
+coverage:
+  area: India
+  start: 2019
+  end: current
+licence:
+  name: "Government Open Data License - India (GODL)"
+  url: https://data.gov.in/government-open-data-license-india
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: Department of Posts, Ministry of Communications, Government of India, via data.gov.in (GODL-India)."
+update_frequency: annual
+size_estimate: "~15 MB CSV (~155,000 post offices; deduplicates to ~19,300 unique PIN centroids < 1 MB)"
+quality_notes: "Ideal for offline PWA Phase 1 location lookup (type a 6-digit PIN -> instant district/taluk rainfall & groundwater block defaults with zero network calls). Some rows have missing or swapped lat/lon—clean against SOI district polygons."
+pipeline_hint: "Clean & deduplicate to 19k PIN centroids -> map each PIN to LGD district/sub-district -> bundle compact JSON for offline PWA."
+verified_on: "2026-11-26"
+verified_by: "web search verification of All India Pincode Directory on data.gov.in under GODL"
+status: fallback

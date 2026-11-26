@@ -1,0 +1,27 @@
+id: osm-photon-selfhosted
+name: OpenStreetMap India + Self-Hosted Photon / Pelias Geocoder
+publisher: OpenStreetMap Contributors (data) / Komoot Photon or Pelias (open-source engine)
+need: [25]
+landing_url: https://www.openstreetmap.org/
+access_url: "https://download.geofabrik.de/asia/india.html (self-host Photon Apache-2.0 or Pelias MIT; DO NOT use public nominatim.openstreetmap.org or photon.komoot.io in production)"
+format: OSM PBF -> OpenSearch/Elasticsearch geocoder index
+spatial_resolution: "Street, locality, landmark, and building address level"
+temporal_resolution: "Daily/weekly OSM updates"
+coverage:
+  area: India
+  start: 2004
+  end: current
+licence:
+  name: "ODbL v1.0 (OpenStreetMap Data) + Apache-2.0 / MIT (Photon / Pelias Software)"
+  url: https://www.openstreetmap.org/copyright
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "© OpenStreetMap contributors (ODbL)."
+update_frequency: monthly
+size_estimate: "~1.5 GB India PBF -> ~6–10 GB self-hosted Photon index"
+quality_notes: "Public Nominatim (max 1 req/s, no autocomplete) and public Photon explicitly prohibit production commercial traffic. Self-hosting Photon or Pelias removes all rate limits for $0 licence cost. Supplement informal Indian addresses with Overture Places (`overture-maps-places`) and India Post PIN codes (`india-post-pincodes`)."
+pipeline_hint: "Run monthly Photon/Pelias index build on Geofabrik India PBF + India Post PIN codes -> deploy container via infra/docker."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Nominatim AUP, Photon/Pelias self-hosted commercial rules, and ODbL terms"
+status: primary

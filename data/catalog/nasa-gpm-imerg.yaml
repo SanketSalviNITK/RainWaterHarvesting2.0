@@ -1,0 +1,27 @@
+id: nasa-gpm-imerg
+name: NASA GPM IMERG Precipitation (Early / Late / Final Run v07)
+publisher: NASA Goddard Space Flight Center / JAXA
+need: [3, 4]
+landing_url: https://gpm.nasa.gov/data/imerg
+access_url: "https://disc.gsfc.nasa.gov/ (free NASA Earthdata Login required; also mirrored on AWS Open Data)"
+format: HDF5 / NetCDF / GeoTIFF
+spatial_resolution: "0.1° (~10 km)"
+temporal_resolution: "30-minute (half-hourly)"
+coverage:
+  area: "Global (60°S–60°N, full India coverage)"
+  start: 2000
+  end: "near-real-time (Early Run ~4h lag, Late Run ~14h lag)"
+licence:
+  name: "NASA Earth Science Data Open Access (Public Domain / CC-BY-4.0 compatible)"
+  url: https://www.earthdata.nasa.gov/engage/open-data-services-and-software/data-and-information-policy
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "NASA/JAXA Global Precipitation Measurement (GPM) IMERG dataset."
+update_frequency: "Half-hourly / daily near-real-time"
+size_estimate: "~50 MB/year for India daily summaries; ~1 GB/year for 30-min subsets"
+quality_notes: "Best free commercial sub-hourly (30-min) precipitation dataset for intensity fallback and near-real-time monsoon tracking; Early Run lacks gauge calibration so use Late/Final Run for historical updates."
+pipeline_hint: "Scheduled daily job pulls India-clipped IMERG Late Run -> aggregates 24h totals per LGD sub-district/grid cell -> updates rainfall_cache for 'yesterday's rain' alerts."
+verified_on: "2026-11-26"
+verified_by: "web search verification of NASA GPM IMERG licensing and AWS Open Data hosting"
+status: fallback

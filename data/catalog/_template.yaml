@@ -1,38 +1,30 @@
-# Dataset Catalog Entry Template
-# Copy this file to `<dataset-slug>.yaml` for every dataset used by Varsha.
+# Dataset Catalog Entry Template (Prompt 2 Schema)
+# Copy this file to `data/catalog/<id>.yaml` for every dataset used by Varsha.
 
 id: example-dataset-slug
 name: Human-Readable Dataset Name
-version: "2026.01"
-status: planned # planned | active | deprecated
-
-source:
-  organization: "Upstream Agency (e.g., IMD, CGWB, Survey of India, OpenStreetMap)"
-  url: "https://example.org/dataset"
-  fetched_at: "YYYY-MM-DD"
-
+publisher: Upstream Publisher Name
+need: [1]
+landing_url: https://example.org/dataset
+access_url: https://example.org/download-or-api
+format: GeoTIFF / COG / Parquet / NetCDF / CSV / API
+spatial_resolution: 0.05 deg
+temporal_resolution: daily
+coverage:
+  area: India
+  start: 1981
+  end: present
 licence:
-  spdx_or_name: "GODL-India | CC-BY-4.0 | ODbL-1.0 | RESTRICTED"
-  attribution_required: true
-  attribution_text: ""
-  commercial_use_allowed: true
-  notes: "Flag any restrictive or paid licence terms explicitly."
-
-spatial_temporal:
-  crs: "EPSG:4326"
-  spatial_resolution: "e.g., 0.25 deg grid / block polygon / ward polygon"
-  temporal_coverage: "e.g., 1991-2024 daily"
-  boundary_compliance: "n/a | survey-of-india-verified"
-
-pipeline:
-  transform_script: "data/pipelines/<dataset-slug>/run.py"
-  output_format: "Parquet | GeoParquet | COG | PMTiles | Postgres"
-  refresh_cadence: "annual | quarterly | monthly | manual"
-
-fields:
-  - name: example_field
-    type: float64
-    unit: mm
-    description: ""
-
-known_issues: []
+  name: CC0 1.0 Universal
+  url: https://creativecommons.org/publicdomain/zero/1.0/
+  commercial_use: yes # yes | no | unclear
+  redistribution: yes # yes | no | unclear
+  derivative_works: yes # yes | no | unclear
+  attribution: "Attribution text required."
+update_frequency: monthly
+size_estimate: "~1 GB for India"
+quality_notes: "Document known spatial gaps, biases, or caveats."
+pipeline_hint: "fetch -> clip to India -> validate -> publish Parquet/COG"
+verified_on: "2026-11-26"
+verified_by: "web search verification of official documentation"
+status: primary # primary | fallback | research-only

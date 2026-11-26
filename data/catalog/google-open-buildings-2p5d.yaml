@@ -1,0 +1,27 @@
+id: google-open-buildings-2p5d
+name: Google Open Buildings 2.5D Temporal Dataset (v1)
+publisher: Google Research
+need: [9]
+landing_url: https://sites.research.google/gr/open-buildings-temporal/
+access_url: "Google Cloud Storage / Humanitarian Data Exchange (HDX) / GEE GOOGLE/Research/open-buildings-temporal/v1"
+format: GeoTIFF (COG)
+spatial_resolution: "4 m (derived from Sentinel-2 time series)"
+temporal_resolution: "Annual (2016–2023)"
+coverage:
+  area: "Global South including full India"
+  start: 2016
+  end: 2023
+licence:
+  name: "Dual-licensed: CC-BY-4.0 OR ODbL v1.0"
+  url: https://sites.research.google/gr/open-buildings-temporal/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Google Research Open Buildings 2.5D Temporal Dataset (CC-BY-4.0)."
+update_frequency: "Periodic releases (covers 2016–2023)"
+size_estimate: "~5–10 GB for latest year (2023) clipped to India"
+quality_notes: "Fills India's massive gap in OSM building heights! Estimated mean heights have ±2–4 m error on dense low-rise structures and can slightly underestimate tall narrow towers—always let users adjust floor count in the 3D digital twin."
+pipeline_hint: "Sample 2023 building_height band inside each Overture/Google building footprint via rasterio/exactextract -> attach estimated height & floor count (height / 3.0 m) to PMTiles."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Google Open Buildings 2.5D Temporal India coverage and dual licence"
+status: primary

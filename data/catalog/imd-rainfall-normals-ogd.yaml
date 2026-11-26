@@ -1,0 +1,27 @@
+id: imd-rainfall-normals-ogd
+name: IMD Rainfall Normals (1971–2020) & Sub-Divisional/District Tables
+publisher: India Meteorological Department (IMD) via Open Government Data Platform India (data.gov.in)
+need: [2]
+landing_url: https://data.gov.in
+access_url: "https://data.gov.in (API key free on registration; direct CSV/XLSX downloads; supplement with IMD Pune Rainfall Atlas 1971–2020)"
+format: CSV / XLSX / Parquet / REST API
+spatial_resolution: "District & Meteorological Sub-division"
+temporal_resolution: "Monthly & annual normals (1971–2020 climatology)"
+coverage:
+  area: India
+  start: 1971
+  end: 2020
+licence:
+  name: "Government Open Data License - India (GODL)"
+  url: https://data.gov.in/government-open-data-license-india
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: India Meteorological Department (IMD), Ministry of Earth Sciences, Government of India, via data.gov.in (GODL-India)."
+update_frequency: "Decadal (official WMO 30-year normals; latest 1971–2020)"
+size_estimate: "< 10 MB"
+quality_notes: "Newly bifurcated districts (especially post-2014/2020) may be missing from older data.gov.in tables; join strictly via LGD district codes and fall back to CHIRPS v3.0 zonal normals for sub-district/taluk granularity."
+pipeline_hint: "Fetch CSV from data.gov.in -> harmonize district names to LGD codes -> merge with CHIRPS taluk normals -> bundle compact JSON (< 200 KB) inside PWA for offline calculator."
+verified_on: "2026-11-26"
+verified_by: "web search verification of data.gov.in GODL terms and IMD Pune 1971–2020 normals"
+status: primary

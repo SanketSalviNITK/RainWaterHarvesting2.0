@@ -1,0 +1,27 @@
+id: census-2011-houselisting-roof
+name: Census of India 2011 Houselisting & Housing Data — Material of Roof (HL-02A / H-03A)
+publisher: Office of the Registrar General & Census Commissioner, India (ORGI)
+need: [10]
+landing_url: https://censusindia.gov.in/
+access_url: "https://censusindia.gov.in/ (Census Tables -> 2011 -> Houselisting & Housing -> HL-02A / H-03A)"
+format: XLS / XLSX
+spatial_resolution: "District, Sub-district, Town, and Village"
+temporal_resolution: "Decadal snapshot (2011)"
+coverage:
+  area: India
+  start: 2011
+  end: 2011
+licence:
+  name: "Government of India / ORGI Open Data Terms (OGD/GODL-aligned; attribution required)"
+  url: https://censusindia.gov.in/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Source: Office of the Registrar General & Census Commissioner, India (Census of India 2011, Houselisting Tables HL-02A/H-03A)."
+update_frequency: "Decadal (next update pending Census of India 2027/upcoming release)"
+size_estimate: "~30 MB across all Indian states"
+quality_notes: "Dated (2011)—significant rural housing upgrades under PMAY have shifted thatched/tiled roofs toward concrete (RCC) and GI metal sheets since 2011. Use ONLY as a smart default prior for runoff coefficient, and always ask the user to confirm roof material visually."
+pipeline_hint: "Parse state XLS tables -> map Census 2011 codes to LGD district/sub-district codes -> compute predominant roof share (concrete, tile, metal/asbestos, thatch) -> export JSON/Parquet."
+verified_on: "2026-11-26"
+verified_by: "web search verification of censusindia.gov.in Tables HL-02A and H-03A"
+status: primary

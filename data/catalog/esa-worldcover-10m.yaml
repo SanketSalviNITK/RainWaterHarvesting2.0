@@ -1,0 +1,27 @@
+id: esa-worldcover-10m
+name: ESA WorldCover 10m v200 (2021)
+publisher: European Space Agency (ESA)
+need: [18]
+landing_url: https://esa-worldcover.org/
+access_url: "s3://esa-worldcover/v200/2021/map (--no-sign-request on AWS S3; also Zenodo)"
+format: Cloud-Optimized GeoTIFF (COG)
+spatial_resolution: "10 m"
+temporal_resolution: "Annual snapshot (2020 v100, 2021 v200)"
+coverage:
+  area: "Global (full India coverage)"
+  start: 2020
+  end: 2021
+licence:
+  name: "CC-BY-4.0 (Creative Commons Attribution 4.0 International)"
+  url: https://esa-worldcover.org/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC-BY-4.0)."
+update_frequency: "Periodic releases"
+size_estimate: "~2–3 GB clipped to India"
+quality_notes: "11 land cover classes including Built-up (impervious), Cropland, Tree Cover, Permanent Water. Useful for campus/farm land-runoff coefficients and urban heat context. Latest static map is 2021—fast-growing peri-urban fringes (e.g., Pune Hinjewadi, Bengaluru Whitefield) may be slightly outdated."
+pipeline_hint: "Sync India 3°x3° COG tiles from S3 -> sample land-cover mix inside campus/farm polygons via apps/geo-api."
+verified_on: "2026-11-26"
+verified_by: "web search verification of ESA WorldCover AWS S3 bucket and CC-BY-4.0 licence"
+status: primary

@@ -1,0 +1,27 @@
+id: cpwd-dsr-state-ssr
+name: CPWD Delhi Schedule of Rates (DSR 2023) & Maharashtra/Karnataka PWD Schedule of Rates (SSR/SR)
+publisher: Central Public Works Department (CPWD), Maharashtra PWD, & Karnataka PWD
+need: [22]
+landing_url: https://cpwd.gov.in/
+access_url: "https://cpwd.gov.in/ (DSR 2023 Vol 1 & 2 PDFs); https://pwd.maharashtra.gov.in/ (MH SSR PDFs); Karnataka KPWD Common SR Vol 2 & 4/5"
+format: PDF (manually curated into versioned CSV/JSON rate tables)
+spatial_resolution: "National baseline (CPWD) + State/Circle rates (Maharashtra, Karnataka)"
+temporal_resolution: "Annual / Biennial updates + quarterly issue-rate amendments"
+coverage:
+  area: "India (priority curation: Maharashtra & Karnataka)"
+  start: 2023
+  end: current
+licence:
+  name: "Government of India / State Government Public Tendering Reference Documents (attribution required; verify per state portal)"
+  url: https://cpwd.gov.in/
+  commercial_use: yes
+  redistribution: unclear
+  derivative_works: yes
+  attribution: "Indicative cost benchmarks derived from CPWD DSR 2023, Maharashtra PWD SSR, and Karnataka KPWD Common SR."
+update_frequency: yearly
+size_estimate: "< 1 MB curated RWH BOM CSV/JSON"
+quality_notes: "No machine-readable API exists—rates are published in multi-hundred-page PDFs and represent government tender benchmarks (often 10–25% different from retail urban plumbing rates). Curate ~40–60 core RWH line items (HDPE/RCC tanks, uPVC pipes, first-flush, dual-media filters, recharge pit excavation/rings) and blend with live verified marketplace vendor catalogue prices in Phase 3."
+pipeline_hint: "Maintain versioned YAML/CSV in repo citing exact DSR/SSR chapter & item numbers -> consume in @varsha/rwh-engine with transparent cost ranges."
+verified_on: "2026-11-26"
+verified_by: "web search verification of CPWD DSR 2023, Maharashtra PWD SSR RWH chapter, and Karnataka KPWD Common SR volumes"
+status: primary

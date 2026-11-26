@@ -1,0 +1,27 @@
+id: nasa-nex-gddp-cmip6
+name: NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP-CMIP6)
+publisher: NASA Ames Research Center (NEX)
+need: [5]
+landing_url: https://registry.opendata.aws/nex-gddp-cmip6/
+access_url: "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/index.html (s3://nex-gddp-cmip6/, --no-sign-request; also THREDDS at https://ds.nccs.nasa.gov/thredds/catalog/AMES/NEX/GDDP-CMIP6/catalog.html)"
+format: NetCDF4
+spatial_resolution: "0.25° (~25 km)"
+temporal_resolution: daily
+coverage:
+  area: "Global land (full India coverage)"
+  start: 1950
+  end: 2100
+licence:
+  name: "CC0 1.0 Universal (Public Domain)"
+  url: https://registry.opendata.aws/nex-gddp-cmip6/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP-CMIP6), Thrasher et al. (2022)."
+update_frequency: "Static CMIP6 release (periodic model errata)"
+size_estimate: "~1–2 GB clipped to India for multi-model ensemble (SSP2-4.5 & SSP5-8.5, 2035–2055 window)"
+quality_notes: "Bias-corrected downscaled CMIP6 ensemble across 30+ GCMs; compute multi-model median + 10th/90th percentile delta factors (2040s vs. 1991–2020 baseline) rather than showing a single GCM realization."
+pipeline_hint: "Clip 5–10 top Indian-monsoon-skill GCMs (pr, tasmax) over India via xarray -> compute district/grid monthly delta factors for SSP2-4.5 and SSP5-8.5 (2040s) -> store compact Parquet (< 20 MB)."
+verified_on: "2026-11-26"
+verified_by: "web search verification of NASA NEX-GDDP-CMIP6 AWS S3 bucket, THREDDS catalog, and CC0 licence"
+status: primary

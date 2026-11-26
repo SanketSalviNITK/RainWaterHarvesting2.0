@@ -1,0 +1,27 @@
+id: soi-india-admin-boundaries
+name: Survey of India Administrative Boundary Database (State, District, Sub-District)
+publisher: Survey of India (Department of Science & Technology, Government of India)
+need: [6]
+landing_url: https://onlinemaps.surveyofindia.gov.in/
+access_url: "https://onlinemaps.surveyofindia.gov.in/ (free ₹0 download; requires portal registration with Indian mobile number)"
+format: Shapefile (.shp)
+spatial_resolution: "1:1M / administrative vector polygons"
+temporal_resolution: "Periodic updates as states/districts reorganize"
+coverage:
+  area: "All of India (legally compliant external international boundaries)"
+  start: 2021
+  end: current
+licence:
+  name: "Guidelines for Acquiring and Producing Geospatial Data and Geospatial Data Services (DST, Feb 2021)"
+  url: https://www.surveyofindia.gov.in/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Administrative Boundaries: Survey of India, Department of Science & Technology, Government of India."
+update_frequency: "Annual / as notified"
+size_estimate: "~50–150 MB (compiles to < 15 MB PMTiles)"
+quality_notes: "Legally authoritative source for India's external international boundaries and state/district boundaries. Manual portal login required for refresh; join attributes to LGD codes (`lgd-india-admin-codes`) for stable IDs."
+pipeline_hint: "Download official SOI shapefiles -> validate topology & join LGD codes in geopandas -> strip disputed boundaries from global OSM/Protomaps basemap and composite SOI external/state/district layer into self-hosted PMTiles."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Survey of India Online Maps Portal ₹0 pricing and 2021 Geospatial Guidelines"
+status: primary

@@ -1,0 +1,27 @@
+id: open-meteo-api
+name: Open-Meteo Weather & Historical API (Free Tier)
+publisher: Open-Meteo (Patrick Zippenfenig)
+need: [4]
+landing_url: https://open-meteo.com/
+access_url: "https://open-meteo.com/en/docs (free tier non-commercial only; commercial tier starts ~$29/mo)"
+format: JSON REST API
+spatial_resolution: "1–11 km (multi-model blend)"
+temporal_resolution: "Hourly & daily"
+coverage:
+  area: Global
+  start: 1940
+  end: "16-day forecast"
+licence:
+  name: "CC-BY-4.0 (Non-Commercial Free Tier) / Paid Commercial Subscription Required for Commercial Apps"
+  url: https://open-meteo.com/en/terms
+  commercial_use: no
+  redistribution: no
+  derivative_works: yes
+  attribution: "Weather data by Open-Meteo.com (CC BY 4.0)."
+update_frequency: hourly
+size_estimate: "REST API"
+quality_notes: "Excellent developer ergonomics, but strictly PROHIBITED on the free tier for commercial platforms (ads, subscriptions, marketplace commissions). Marked research-only unless upgraded to a paid commercial plan."
+pipeline_hint: "Do NOT use free tier in commercial production; use NASA POWER + NOAA GFS instead, or subscribe to Open-Meteo Commercial Plan if operational latency justifies $29/mo."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Open-Meteo commercial pricing and non-commercial free tier terms"
+status: research-only

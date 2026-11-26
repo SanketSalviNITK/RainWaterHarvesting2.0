@@ -1,0 +1,27 @@
+id: era5-land-hourly
+name: ERA5-Land Hourly Precipitation & Reanalysis
+publisher: European Centre for Medium-Range Weather Forecasts (ECMWF) / Copernicus Climate Change Service (C3S)
+need: [1, 3]
+landing_url: https://cds.climate.copernicus.eu/
+access_url: "https://cds.climate.copernicus.eu/ (free CDS API key required; rate-limited queue)"
+format: NetCDF / GRIB
+spatial_resolution: "0.1° (~9 km)"
+temporal_resolution: hourly
+coverage:
+  area: "Global land (full India coverage)"
+  start: 1950
+  end: "near-present (~5 day lag)"
+licence:
+  name: "Licence to use Copernicus Products (CC-BY-4.0 compatible)"
+  url: https://cds.climate.copernicus.eu/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Contains modified Copernicus Climate Change Service information [Year]; neither the European Commission nor ECMWF is responsible for any use."
+update_frequency: "Monthly / ~5-day preliminary updates"
+size_estimate: "~15–25 GB for 30-year India hourly precipitation (store derived hourly IDF & daily summaries < 500 MB)"
+quality_notes: "Smooths localized convective cloudburst peaks (15-min/1-hr intensities are underestimated vs. urban rain gauges). Apply empirical bias correction factors derived from published IMD/CPHEEO city IDF studies before sizing urban gutters and downpipes."
+pipeline_hint: "Fetch hourly total_precipitation over India via cdsapi -> compute Gumbel/GEV annual maxima for 1h/3h/6h/24h return periods (2, 5, 10, 25 yr) -> publish city/grid IDF Parquet table."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Copernicus CDS commercial licensing terms"
+status: primary

@@ -1,0 +1,27 @@
+id: overture-maps-buildings
+name: Overture Maps Foundation — Buildings Theme
+publisher: Overture Maps Foundation (Linux Foundation)
+need: [8, 9]
+landing_url: https://overturemaps.org/
+access_url: "s3://overturemaps-us-west-2/release/latest/theme=buildings/ (AWS S3 & Azure Blob, no credentials required)"
+format: GeoParquet
+spatial_resolution: "Individual building roofprint polygons (~sub-meter derived)"
+temporal_resolution: "Monthly releases"
+coverage:
+  area: "Global (pan-India conflated from OSM + Google Open Buildings + Microsoft Footprints)"
+  start: 2023
+  end: current
+licence:
+  name: "Open Database License (ODbL) v1.0 (Buildings theme); GERS IDs under CDLA-Permissive-2.0"
+  url: https://docs.overturemaps.org/attribution/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "© OpenStreetMap contributors, Google Open Buildings, Microsoft Building Footprints, via Overture Maps Foundation (ODbL)."
+update_frequency: monthly
+size_estimate: "~15–25 GB GeoParquet for all India (~2–4 GB for Maharashtra + Karnataka)"
+quality_notes: "Best unified building footprint dataset because it deduplicates OSM, Google, and Microsoft sources. Note ODbL share-alike applies to derivative building databases (keep user-edited private building records isolated from public ODbL tiles). Height/num_floors attributes are sparse in India outside major metros—pair with Google Open Buildings 2.5D."
+pipeline_hint: "DuckDB spatial query over S3 bbox for Maharashtra & Karnataka -> convert to PMTiles via tippecanoe for MapLibre 3D extrusions -> serve on-demand footprint lookup from apps/geo-api."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Overture Maps Buildings schema, S3 path, and ODbL licensing"
+status: primary

@@ -1,0 +1,27 @@
+id: worldpop-india-100m
+name: WorldPop Gridded Population Counts — India (100 m)
+publisher: WorldPop, University of Southampton
+need: [19]
+landing_url: https://www.worldpop.org/
+access_url: "https://hub.worldpop.org/ (open HTTPS GeoTIFF downloads)"
+format: GeoTIFF (COG-convertible)
+spatial_resolution: "100 m (~3 arc-seconds)"
+temporal_resolution: "Annual modeled estimates"
+coverage:
+  area: India
+  start: 2000
+  end: 2020
+licence:
+  name: "CC-BY-4.0 (Creative Commons Attribution 4.0 International; ethical non-harm notice)"
+  url: https://www.worldpop.org/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "WorldPop (www.worldpop.org — School of Geography and Environmental Science, University of Southampton, CC-BY-4.0)."
+update_frequency: "Periodic releases (updated as new census/projections release)"
+size_estimate: "~350 MB GeoTIFF for India"
+quality_notes: "Best commercial-safe fine-scale population layer for ward/block demand estimation and CSR impact scoring (note: DevDataLab SHRUG is CC-BY-NC-SA and therefore EXCLUDED from commercial production). Pair with Census 2011 household-size averages (ORGI) to convert population to household counts."
+pipeline_hint: "Download India unconstrained/constrained 100m GeoTIFF -> compute zonal sums per SOI district/block and urban ward -> store in Postgres impact reference tables."
+verified_on: "2026-11-26"
+verified_by: "web search verification of WorldPop CC-BY-4.0 commercial terms vs SHRUG CC-BY-NC-SA restriction"
+status: primary

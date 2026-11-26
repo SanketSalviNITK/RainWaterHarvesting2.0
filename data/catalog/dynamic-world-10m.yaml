@@ -1,0 +1,27 @@
+id: dynamic-world-10m
+name: Dynamic World V1 Near-Real-Time 10m Land Cover
+publisher: Google & World Resources Institute (WRI)
+need: [18]
+landing_url: https://dynamicworld.app/
+access_url: "Google Earth Engine (GOOGLE/DYNAMICWORLD/V1 — note GEE commercial tier required for commercial GEE compute)"
+format: GeoTIFF (via GEE export)
+spatial_resolution: "10 m"
+temporal_resolution: "Near-real-time (every 2–5 days on Sentinel-2 pass)"
+coverage:
+  area: "Global (full India coverage)"
+  start: 2015
+  end: current
+licence:
+  name: "CC-BY-4.0 (Dataset Licence; GEE platform commercial terms apply when processing inside Earth Engine)"
+  url: https://dynamicworld.app/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "This dataset is produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute (CC-BY-4.0)."
+update_frequency: "Near-real-time"
+size_estimate: "~3–5 GB annual composite clipped to India"
+quality_notes: "Higher freshness than ESA WorldCover 2021 for peri-urban impervious growth, but accessing via Google Earth Engine for commercial pipelines requires a commercial GEE tier; keep as fallback behind S3-hosted ESA WorldCover."
+pipeline_hint: "Export annual median composites per state if commercial GEE access is enabled, otherwise rely on ESA WorldCover 10m."
+verified_on: "2026-11-26"
+verified_by: "web search verification of Dynamic World CC-BY-4.0 licence and GEE hosting"
+status: fallback

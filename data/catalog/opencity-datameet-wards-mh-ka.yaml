@@ -1,0 +1,27 @@
+id: opencity-datameet-wards-mh-ka
+name: Urban Municipal Ward Boundaries (Bengaluru BBMP, Pune PMC, Mumbai BMC)
+publisher: DataMeet, OpenCity, and Bharatlas Civic Open Data Communities
+need: [7]
+landing_url: https://projects.datameet.org/Municipal_Spatial_Data/
+access_url: "https://github.com/datameet/Municipal_Spatial_Data & https://github.com/datameet/Pune_wards (also OpenCity / Bharatlas)"
+format: GeoJSON / KML / Shapefile / Parquet
+spatial_resolution: "City administrative & electoral ward polygons"
+temporal_resolution: "Snapshot per municipal delimitation"
+coverage:
+  area: "Major Indian cities including Bengaluru (BBMP), Pune (PMC), Mumbai (BMC)"
+  start: 2015
+  end: current
+licence:
+  name: "Mixed Open Licences per City (CC-BY-4.0 / CC0 / CC-BY-SA — verify per file before ingestion)"
+  url: https://projects.datameet.org/Municipal_Spatial_Data/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Municipal ward boundaries compiled by DataMeet / OpenCity / Bharatlas from municipal notifications."
+update_frequency: "Irregular (after municipal delimitations, e.g., BBMP 198 -> 243 -> 225 wards)"
+size_estimate: "< 20 MB for Maharashtra & Karnataka cities"
+quality_notes: "Ward delimitations change frequently (e.g., Bengaluru BBMP ward restructuring, PMC merged villages); verify latest gazette count and separate CC-BY-SA files from CC0/CC-BY files to track share-alike obligations cleanly."
+pipeline_hint: "Validate polygon topology in geopandas -> tag each ward with LGD ULB code & delimitation year -> publish PMTiles & PostGIS impact_aggregates reference table."
+verified_on: "2026-11-26"
+verified_by: "web search verification of DataMeet, OpenCity, KGIS, and Bharatlas ward repositories"
+status: primary

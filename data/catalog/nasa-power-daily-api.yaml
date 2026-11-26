@@ -1,0 +1,27 @@
+id: nasa-power-daily-api
+name: NASA POWER Agroclimatology & Daily Precipitation API
+publisher: NASA Langley Research Center (POWER Project)
+need: [4, 26, 27]
+landing_url: https://power.larc.nasa.gov/
+access_url: https://power.larc.nasa.gov/docs/
+format: JSON / CSV / NetCDF (REST API)
+spatial_resolution: "0.5° (~50 km; precipitation blended from GPM IMERG/MERRA-2)"
+temporal_resolution: "Daily & hourly"
+coverage:
+  area: "Global (full India coverage)"
+  start: 1981
+  end: "near-real-time (~1–2 day lag)"
+licence:
+  name: "US Government Public Domain / NASA Open Data (Free Commercial Use)"
+  url: https://power.larc.nasa.gov/docs/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Data obtained from the NASA Langley Research Center (LaRC) POWER Project funded through the NASA Earth Science/Applied Science Program."
+update_frequency: daily
+size_estimate: "On-demand REST API (cache daily regional pulls < 20 MB/year)"
+quality_notes: "Zero commercial API fees and simple REST endpoint; 0.5° spatial resolution is coarser than CHIRPS/IMERG and has no enterprise SLA, so cache server-side per district/grid cell rather than calling per user request."
+pipeline_hint: "Daily cron queries POWER API for India 0.5° centroids (PRECTOTCORR, T2M, EVPTRNS) -> writes to Supabase rainfall_cache."
+verified_on: "2026-11-26"
+verified_by: "web search verification of NASA POWER API documentation and commercial-use policy"
+status: primary

@@ -1,0 +1,27 @@
+id: ghsl-ghs-pop
+name: GHSL — Global Human Settlement Population Grid (GHS-POP R2023A)
+publisher: European Commission, Joint Research Centre (EC JRC)
+need: [19]
+landing_url: https://human-settlement.emergency.copernicus.eu/
+access_url: "https://human-settlement.emergency.copernicus.eu/download.php (open HTTPS GeoTIFF)"
+format: GeoTIFF
+spatial_resolution: "100 m"
+temporal_resolution: "5-year epochs (1975–2030 projections)"
+coverage:
+  area: "Global (full India coverage)"
+  start: 1975
+  end: 2030
+licence:
+  name: "CC-BY-4.0 (Creative Commons Attribution 4.0 International)"
+  url: https://human-settlement.emergency.copernicus.eu/
+  commercial_use: yes
+  redistribution: yes
+  derivative_works: yes
+  attribution: "Schiavina M., Freire S., Carioli A., MacManus K. (2023): GHS-POP R2023A, European Commission, Joint Research Centre (JRC), CC-BY-4.0."
+update_frequency: "Multi-year (every ~2–3 years)"
+size_estimate: "~250 MB clipped to India for 2025/2030 epochs"
+quality_notes: "Includes 2025 and 2030 modeled epochs, making it a strong fallback/complement to WorldPop for forward-looking municipal water-demand projections."
+pipeline_hint: "Download India Mollweide/WGS84 tiles -> clip & aggregate by district/ward."
+verified_on: "2026-11-26"
+verified_by: "web search verification of EC JRC GHSL CC-BY-4.0 licensing"
+status: fallback
