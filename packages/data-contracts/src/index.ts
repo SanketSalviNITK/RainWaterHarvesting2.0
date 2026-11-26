@@ -1,2 +1,2 @@
-// Shared Zod schemas and TypeScript contracts (populated in Phase 0/1).
-export {};
+export * from "./common.js";
+export * from "./design.js";
