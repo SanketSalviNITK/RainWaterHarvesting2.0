@@ -34,6 +34,23 @@ export function VarshaApp() {
   const localeMeta = useMemo(() => getLocaleMeta(locale), [locale]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get("tab");
+    if (
+      tabParam === "map" ||
+      tabParam === "calculator" ||
+      tabParam === "twin3d" ||
+      tabParam === "marketplace" ||
+      tabParam === "ecosystem"
+    ) {
+      setView(tabParam);
+    }
+    if (params.get("noloader") === "1") {
+      setShowLoader(false);
+    }
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     fetch(withBasePath("/data/india-talukas-mercator.json"))
       .then((res) => {
