@@ -1,2 +1,25 @@
-// MapLibre styles, deck.gl layer factories, and PMTiles helpers (populated in Phase 1).
-export {};
+export {
+  BENCHMARK_TALUKA_PROFILES,
+  STATE_NORMALS_MM,
+  computePointZoomBox,
+  findTalukaByPin,
+  resolveTalukaProfile,
+  searchTalukas,
+  slugifyRegion,
+  tupleToTalukaRecord,
+} from "./hydrology.js";
+export {
+  LOADER_MONSOON_FACTS,
+  type IndiaMapBundle,
+  type LiveTalukaProfile,
+  type LoaderFact,
+  type MapAvailabilityFilter,
+  type MapGroundwaterCategory,
+  type MapJurisdictionCode,
+  type MapSoilGroup,
+  type MapZoomPreset,
+  type PendingTalukaProfile,
+  type ResolvedTalukaProfile,
+  type TalukaRecord,
+  type TalukaTuple,
+} from "./types.js";

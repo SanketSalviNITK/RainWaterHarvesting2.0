@@ -1,16 +1,27 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Varsha — Rainwater Harvesting Platform for India",
+  title: "Varsha — India Rainfall Cold Map & Explainable Rainwater Harvesting Platform",
   description:
-    "Interactive 3D rainwater harvesting simulator, explainable design calculator, and local installer marketplace for India.",
+    "Explore India's taluka-level rainfall cold map with cited hydrology and design standards-compliant rainwater harvesting systems (BIS IS 15797, KSCST, CGWB, BWSSB, UDCPR).",
+  manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0ea5e9",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
