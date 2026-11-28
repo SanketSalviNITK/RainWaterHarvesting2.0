@@ -577,3 +577,22 @@ a:focus-visible {
   flex-direction: column;
   gap: 14px;
 }
+
+@media print {
+  .no-print,
+  .loader-backdrop {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .card,
+  .subcard,
+  .subcard-accent {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+  }
+}

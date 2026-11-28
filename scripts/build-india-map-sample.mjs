@@ -185,13 +185,22 @@ const states = stGeo.features
 const stateNames = [...new Set(states.map((x) => x[0]))];
 const stIndex = Object.fromEntries(stateNames.map((n, i) => [n, i]));
 
+const LIVE_STATES = new Set([
+  "Maharashtra",
+  "Karnataka",
+  "Gujarat",
+  "Rajasthan",
+  "Tamil Nadu",
+  "Kerala",
+]);
+
 const talukas = [];
 for (const f of tkGeo.features) {
   const p = f.properties;
   const dist = (p.NAME_2 || "District").replace(/\s*\(.*?\)/g, "").trim();
   const st = normState(p.NAME_1 || "India", p.NAME_2 || "");
   const name = cleanTalukaName(p.NAME_3, p.NAME_2);
-  const avail = st === "Maharashtra" || st === "Karnataka" ? 1 : 0;
+  const avail = LIVE_STATES.has(st) ? 1 : 0;
   const eps = avail ? 1.2 : 1.6;
   const svgPath = geomToPath(f.geometry, eps, 1);
   if (!svgPath) continue;
@@ -227,10 +236,10 @@ function boxFromGeo(lonMin, lonMax, latMin, latMax) {
 
 const payload = {
   meta: {
-    version: "india-talukas-mercator-2026.1",
+    version: "india-talukas-mercator-2026.2",
     projection: "EPSG:3857",
     viewBox: [0, 0, 1100, 1240],
-    liveStates: ["Maharashtra", "Karnataka"],
+    liveStates: ["Maharashtra", "Karnataka", "Gujarat", "Rajasthan", "Tamil Nadu", "Kerala"],
     sources: [
       "Survey of India aligned undivided external boundary (Phase 1 sample; replace with official SOI Online Maps Portal shapefile in production)",
       "GADM / DataMeet sub-district taluka boundaries (ODbL / CC-BY)",
@@ -243,7 +252,7 @@ const payload = {
   lonLines: [70, 75, 80, 85, 90, 95].map((lon) => [lon, proj([lon, 20])[0]]),
   labels: Object.entries(STATE_CODES).map(([st, [code, lon, lat]]) => {
     const [x, y] = proj([lon, lat]);
-    return [code, x, y, st === "Maharashtra" || st === "Karnataka" ? 1 : 0];
+    return [code, x, y, LIVE_STATES.has(st) ? 1 : 0];
   }),
   seaLabels: [
     ["ARABIAN SEA", ...proj([69.2, 15.2])],

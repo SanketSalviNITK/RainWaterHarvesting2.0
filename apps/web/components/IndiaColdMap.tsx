@@ -251,7 +251,7 @@ const IndiaSvgCanvas = memo(function IndiaSvgCanvas({
       <g className="india-shadow">
         <g>
           {bundle.s.map(([name, d]) => {
-            const isLive = name === "Maharashtra" || name === "Karnataka";
+            const isLive = bundle.meta.liveStates.includes(name);
             return (
               <path
                 key={`base-${name}`}
@@ -322,7 +322,7 @@ const IndiaSvgCanvas = memo(function IndiaSvgCanvas({
 
         <g>
           {bundle.s.map(([name, d]) => {
-            const isLive = name === "Maharashtra" || name === "Karnataka";
+            const isLive = bundle.meta.liveStates.includes(name);
             return (
               <path
                 key={`out-${name}`}
@@ -473,11 +473,11 @@ export function IndiaColdMap({
         <div style={{ fontSize: 12, color: "var(--muted-fg)" }}>
           <strong style={{ color: "var(--fg)" }}>{formatIndianNumber(counts.total)} real Indian talukas</strong> ·{" "}
           <span style={{ color: "var(--emerald)", fontWeight: 600 }}>
-            {counts.live} Data Available (MH &amp; KA)
+            {formatIndianNumber(counts.live)} Data Available ({bundle.meta.liveStates.length} States)
           </span>{" "}
           ·{" "}
           <span style={{ color: "var(--amber)", fontWeight: 600 }}>
-            {formatIndianNumber(counts.pending)} Data Pending (Phase 2+)
+            {formatIndianNumber(counts.pending)} Data Pending (Phase 3+)
           </span>
         </div>
         <div className="seg-group" role="group" aria-label="Map region zoom presets">

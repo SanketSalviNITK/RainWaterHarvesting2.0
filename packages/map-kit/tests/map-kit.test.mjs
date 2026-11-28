@@ -12,16 +12,16 @@ import {
 const bundlePath = path.resolve("../../data/samples/india-talukas-mercator.json");
 const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf8"));
 
-test("All-India dataset contains 36 SOI states and 2,247 real talukas (477 live, 1,770 pending)", () => {
+test("All-India dataset contains 36 SOI states and 2,253 real talukas (6 live states, 30 pending)", () => {
   assert.equal(bundle.s.length, 36);
-  assert.equal(bundle.t.length, 2247);
+  assert.equal(bundle.t.length, 2253);
   const live = bundle.t.filter((t) => t[5] === 1).length;
   const pending = bundle.t.filter((t) => t[5] === 0).length;
-  assert.equal(live, 477);
-  assert.equal(pending, 1770);
+  assert.equal(live, 1102);
+  assert.equal(pending, 1151);
 });
 
-test("Benchmark live talukas resolve exact 12-month rainfall sums and citations", () => {
+test("Benchmark live talukas across MH, KA, RJ, TN, KL resolve exact 12-month sums and citations", () => {
   const blrHit = searchTalukas(bundle, "Bangalore (Bangalore Urban, Karnataka)")[0];
   assert.ok(blrHit);
   const blr = resolveTalukaProfile(blrHit);
@@ -35,25 +35,29 @@ test("Benchmark live talukas resolve exact 12-month rainfall sums and citations"
 
   const paudHit = searchTalukas(bundle, "Paud (Pune, Maharashtra)")[0];
   assert.ok(paudHit);
-  const paud = resolveTalukaProfile(paudHit);
-  assert.equal(paud.status, "available");
-  assert.equal(paud.annualRainfallMm, 2780);
+  assert.equal(resolveTalukaProfile(paudHit).annualRainfallMm, 2780);
 
-  const baramatiHit = searchTalukas(bundle, "Baramati (Pune, Maharashtra)")[0];
-  assert.ok(baramatiHit);
-  const baramati = resolveTalukaProfile(baramatiHit);
-  assert.equal(baramati.status, "available");
-  assert.equal(baramati.annualRainfallMm, 480);
+  const jaipurHit = searchTalukas(bundle, "Jaipur (Jaipur, Rajasthan)")[0];
+  assert.ok(jaipurHit);
+  const jaipur = resolveTalukaProfile(jaipurHit);
+  assert.equal(jaipur.status, "available");
+  assert.equal(jaipur.annualRainfallMm, 610);
+
+  const cochinHit = searchTalukas(bundle, "Cochin (Ernakulam, Kerala)")[0];
+  assert.ok(cochinHit);
+  const cochin = resolveTalukaProfile(cochinHit);
+  assert.equal(cochin.status, "available");
+  assert.equal(cochin.annualRainfallMm, 3080);
 });
 
-test("Non-MH/KA talukas report pending status with ingestion slot and state normal", () => {
-  const idx = bundle.t.findIndex((t) => bundle.sn[t[2]] === "Rajasthan");
+test("Non-live state talukas (e.g. Uttar Pradesh) report pending status with ingestion slot", () => {
+  const idx = bundle.t.findIndex((t) => bundle.sn[t[2]] === "Uttar Pradesh");
   assert.ok(idx >= 0);
   const rec = tupleToTalukaRecord(bundle.t[idx], idx, bundle.sn);
   const profile = resolveTalukaProfile(rec);
   assert.equal(profile.status, "pending");
-  assert.equal(profile.stateNormalMm, 490);
-  assert.match(profile.futureDataSlot, /^data\/samples\/rajasthan\//);
+  assert.equal(profile.stateNormalMm, 950);
+  assert.match(profile.futureDataSlot, /^data\/samples\/uttar-pradesh\//);
   assert.equal(profile.checklist.length, 5);
 });
 

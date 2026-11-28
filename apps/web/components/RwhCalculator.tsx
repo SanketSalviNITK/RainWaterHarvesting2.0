@@ -20,6 +20,10 @@ interface RwhCalculatorProps {
   profile: LiveTalukaProfile;
   locale: Locale;
   messages: UiMessages;
+  initialRoofAreaM2: number;
+  roofMaterial: RoofMaterial;
+  onChangeRoofMaterial: (m: RoofMaterial) => void;
+  onOpenTwin3d: () => void;
   onBackToMap: () => void;
 }
 
@@ -36,11 +40,19 @@ const DEMAND_TIERS: readonly { value: DemandTier; label: string }[] = [
   { value: "rural_jjm", label: "Rural Jal Jeevan Mission (55 LPCD)" },
 ];
 
-export function RwhCalculator({ profile, locale, messages, onBackToMap }: RwhCalculatorProps) {
+export function RwhCalculator({
+  profile,
+  locale,
+  messages,
+  initialRoofAreaM2,
+  roofMaterial,
+  onChangeRoofMaterial,
+  onOpenTwin3d,
+  onBackToMap,
+}: RwhCalculatorProps) {
   const [areaUnit, setAreaUnit] = useState<"m2" | "sqft">("m2");
-  const [roofAreaM2, setRoofAreaM2] = useState(120);
+  const [roofAreaM2, setRoofAreaM2] = useState(initialRoofAreaM2);
   const [pavedOpenAreaM2, setPavedOpenAreaM2] = useState(40);
-  const [roofMaterial, setRoofMaterial] = useState<RoofMaterial>("flat_rcc");
   const [occupants, setOccupants] = useState(4);
   const [demandTier, setDemandTier] = useState<DemandTier>("non_potable_reuse");
   const [buildingStatus, setBuildingStatus] = useState<BuildingStatus>("new_or_post_2009");
@@ -111,14 +123,28 @@ export function RwhCalculator({ profile, locale, messages, onBackToMap }: RwhCal
             </div>
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
           <span className={`pill pill-${getGroundwaterTone(profile.groundwaterCategory)}`}>
             CGWB: {formatGroundwaterLabel(profile.groundwaterCategory)}
           </span>
           <button
             type="button"
+            onClick={() => window.print()}
+            className="btn btn-outline no-print"
+          >
+            ⎙ Print / PDF Report
+          </button>
+          <button
+            type="button"
+            onClick={onOpenTwin3d}
+            className="btn btn-outline no-print"
+          >
+            ⬡ Open 3D Twin
+          </button>
+          <button
+            type="button"
             onClick={() => setShowCitations(true)}
-            className="btn btn-primary"
+            className="btn btn-primary no-print"
             style={{ padding: "7px 12px" }}
           >
             {messages.howCalculatedBtn}
@@ -221,7 +247,7 @@ export function RwhCalculator({ profile, locale, messages, onBackToMap }: RwhCal
             <select
               id="roof-material-select"
               value={roofMaterial}
-              onChange={(e) => setRoofMaterial(e.target.value as RoofMaterial)}
+              onChange={(e) => onChangeRoofMaterial(e.target.value as RoofMaterial)}
               className="text-input"
             >
               {ROOF_MATERIALS.map((m) => (

@@ -5,6 +5,7 @@ export interface UiMessages {
   brandTagline: string;
   navMap: string;
   navCalculator: string;
+  navTwin3d: string;
   replayLoader: string;
   skipLoader: string;
   monsoonFact: string;
@@ -52,6 +53,7 @@ const EN: UiMessages = {
   brandTagline: "India Top-Down Rainfall Cold Map & Explainable RWH Platform",
   navMap: "India Cold Map",
   navCalculator: "RWH Calculator",
+  navTwin3d: "3D Digital Twin",
   replayLoader: "Replay Loader",
   skipLoader: "Skip",
   monsoonFact: "Cited Monsoon Fact",
@@ -99,6 +101,7 @@ const HI: UiMessages = {
   brandTagline: "भारत वर्षा कोल्ड मैप एवं प्रमाणित वर्षा जल संचयन डिज़ाइनर",
   navMap: "भारत कोल्ड मैप",
   navCalculator: "RWH कैलकुलेटर",
+  navTwin3d: "3D डिजिटल ट्विन",
   replayLoader: "लोडर चलाएँ",
   skipLoader: "छोड़ें",
   monsoonFact: "प्रमाणित मानसून तथ्य",
@@ -146,6 +149,7 @@ const MR: UiMessages = {
   brandTagline: "भारत पर्जन्य कोल्ड मॅप आणि प्रमाणित रेनवॉटर हार्वेस्टिंग डिझायनर",
   navMap: "भारत कोल्ड मॅप",
   navCalculator: "RWH कॅल्क्युलेटर",
+  navTwin3d: "3D डिजिटल ट्विन",
   replayLoader: "लोडर पुन्हा पहा",
   skipLoader: "वगळा",
   monsoonFact: "प्रमाणित मान्सून माहिती",

@@ -1,5 +1,6 @@
 "use client";
 
+import type { RoofMaterial } from "@varsha/data-contracts";
 import { LOCALES, getMessages, type Locale } from "@varsha/i18n";
 import {
   resolveTalukaProfile,
@@ -8,18 +9,21 @@ import {
   type LiveTalukaProfile,
 } from "@varsha/map-kit";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { DigitalTwin3D } from "./DigitalTwin3D";
 import { IndiaColdMap } from "./IndiaColdMap";
 import { RwhCalculator } from "./RwhCalculator";
 import { StepwellLoader } from "./StepwellLoader";
 
 export function VarshaApp() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [view, setView] = useState<"map" | "calculator">("map");
+  const [view, setView] = useState<"map" | "calculator" | "twin3d">("map");
   const [showLoader, setShowLoader] = useState(true);
   const [bundle, setBundle] = useState<IndiaMapBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [lockedIndex, setLockedIndex] = useState<number>(0);
   const [selectedLiveProfile, setSelectedLiveProfile] = useState<LiveTalukaProfile | null>(null);
+  const [sharedRoofAreaM2, setSharedRoofAreaM2] = useState<number>(120);
+  const [sharedRoofMaterial, setSharedRoofMaterial] = useState<RoofMaterial>("flat_rcc");
 
   const messages = useMemo(() => getMessages(locale), [locale]);
 
@@ -46,7 +50,9 @@ export function VarshaApp() {
       })
       .catch((err: unknown) => {
         if (!cancelled) {
-          setLoadError(err instanceof Error ? err.message : "Failed to load India taluka map dataset");
+          setLoadError(
+            err instanceof Error ? err.message : "Failed to load India taluka map dataset",
+          );
         }
       });
     return () => {
@@ -68,7 +74,7 @@ export function VarshaApp() {
       <StepwellLoader visible={showLoader} onDismiss={handleDismissLoader} messages={messages} />
 
       <div className="varsha-shell">
-        <header className="varsha-header">
+        <header className="varsha-header no-print">
           <div className="brand-row">
             <div className="brand-mark" aria-hidden="true">
               व
@@ -97,6 +103,16 @@ export function VarshaApp() {
                 className={`btn ${view === "calculator" ? "btn-primary" : ""}`}
               >
                 {messages.navCalculator}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedLiveProfile) setView("twin3d");
+                }}
+                disabled={!selectedLiveProfile}
+                className={`btn ${view === "twin3d" ? "btn-primary" : ""}`}
+              >
+                {messages.navTwin3d}
               </button>
             </nav>
 
@@ -130,7 +146,7 @@ export function VarshaApp() {
             </div>
           ) : !bundle ? (
             <div className="card card-pad mono" style={{ fontSize: 12, color: "var(--muted-fg)" }}>
-              Loading 36 SOI-aligned Indian states and 2,247 taluka boundaries…
+              Loading 36 SOI-aligned Indian states and 2,253 taluka boundaries…
             </div>
           ) : view === "map" ? (
             <IndiaColdMap
@@ -140,11 +156,23 @@ export function VarshaApp() {
               onLockTaluka={setLockedIndex}
               onDesignRoof={handleDesignRoof}
             />
-          ) : selectedLiveProfile ? (
+          ) : view === "calculator" && selectedLiveProfile ? (
             <RwhCalculator
               profile={selectedLiveProfile}
               locale={locale}
               messages={messages}
+              initialRoofAreaM2={sharedRoofAreaM2}
+              roofMaterial={sharedRoofMaterial}
+              onChangeRoofMaterial={setSharedRoofMaterial}
+              onOpenTwin3d={() => setView("twin3d")}
+              onBackToMap={() => setView("map")}
+            />
+          ) : view === "twin3d" && selectedLiveProfile ? (
+            <DigitalTwin3D
+              profile={selectedLiveProfile}
+              roofMaterial={sharedRoofMaterial}
+              onSyncRoofAreaM2={setSharedRoofAreaM2}
+              onOpenCalculator={() => setView("calculator")}
               onBackToMap={() => setView("map")}
             />
           ) : null}

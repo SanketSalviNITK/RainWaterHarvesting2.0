@@ -343,6 +343,90 @@ export const BENCHMARK_TALUKA_PROFILES: Readonly<Record<string, BenchmarkSeed>> 
     insight:
       "Central Karnataka dry zone with severe groundwater stress—deep hollow precast ring wells maximize recharge per rupee.",
   },
+  "Jaipur|Jaipur|Rajasthan": {
+    annualMm: 610,
+    monthlyMm: [7, 8, 5, 6, 16, 62, 208, 198, 76, 14, 6, 4],
+    designIntensityMmPerHr: 65,
+    groundwaterCategory: "over_exploited",
+    postMonsoonWaterDepthM: 22.0,
+    soilGroup: "B",
+    jurisdiction: "INDIA_MBBL_GENERAL",
+    aquiferLabel: "Quaternary Alluvium & Quartzite · 22.0 mbgl",
+    waterTariffInrPerKl: 75,
+    samplePins: ["302001", "302015", "302020"],
+    insight:
+      "Over 80% of Jaipur's rain falls in July–September; traditional covered underground tankas (sumps) plus deep recharge shafts combat severe groundwater decline.",
+  },
+  "Jaisalmer|Jaisalmer|Rajasthan": {
+    annualMm: 210,
+    monthlyMm: [2, 3, 2, 3, 8, 22, 72, 68, 24, 4, 1, 1],
+    designIntensityMmPerHr: 45,
+    groundwaterCategory: "critical",
+    postMonsoonWaterDepthM: 28.0,
+    soilGroup: "A",
+    jurisdiction: "INDIA_MBBL_GENERAL",
+    aquiferLabel: "Lathi Sandstone (Thar Desert) · 28.0 mbgl",
+    waterTariffInrPerKl: 95,
+    samplePins: ["345001"],
+    insight:
+      "Thar Desert arid zone (~210 mm/yr): sealed underground tankas prevent >2,000 mm/yr pan evaporation and deliver clean drinking-grade rainwater.",
+  },
+  "Surat HQ|Surat|Gujarat": {
+    annualMm: 1380,
+    monthlyMm: [1, 1, 1, 2, 10, 265, 490, 345, 215, 40, 8, 2],
+    designIntensityMmPerHr: 100,
+    groundwaterCategory: "safe",
+    postMonsoonWaterDepthM: 7.5,
+    soilGroup: "B",
+    jurisdiction: "INDIA_MBBL_GENERAL",
+    aquiferLabel: "Tapi Alluvial Plain · 7.5 mbgl",
+    waterTariffInrPerKl: 45,
+    samplePins: ["395001", "395007"],
+    insight:
+      "South Gujarat coastal corridor receives strong June–September rains; percolation wells under Gujarat GDCR 2017 recharge coastal alluvial aquifers against salinity.",
+  },
+  "Mylapore Tiruvallikk|Chennai|Tamil Nadu": {
+    annualMm: 1380,
+    monthlyMm: [24, 12, 8, 16, 46, 58, 98, 134, 142, 308, 378, 156],
+    designIntensityMmPerHr: 110,
+    groundwaterCategory: "over_exploited",
+    postMonsoonWaterDepthM: 9.2,
+    soilGroup: "A",
+    jurisdiction: "INDIA_MBBL_GENERAL",
+    aquiferLabel: "Coastal Sandy Alluvium · 9.2 mbgl",
+    waterTariffInrPerKl: 80,
+    samplePins: ["600004", "600020", "600041"],
+    insight:
+      "India's Northeast Monsoon flagship (~60% of annual rain falls Oct–Dec); Tamil Nadu's 2003 statewide RWH mandate turned Chennai's sandy coastal aquifer into a national benchmark.",
+  },
+  "Coimbatore|Coimbatore|Tamil Nadu": {
+    annualMm: 690,
+    monthlyMm: [12, 10, 18, 48, 66, 42, 48, 44, 68, 178, 122, 34],
+    designIntensityMmPerHr: 70,
+    groundwaterCategory: "over_exploited",
+    postMonsoonWaterDepthM: 19.5,
+    soilGroup: "B",
+    jurisdiction: "INDIA_MBBL_GENERAL",
+    aquiferLabel: "Hard-Rock Hornblende Gneiss · 19.5 mbgl",
+    waterTariffInrPerKl: 65,
+    samplePins: ["641001", "641018"],
+    insight:
+      "Palghat Gap shadow zone with October–November peak; Tamil Nadu Combined Development & Building Rules 2019 mandate RWH on every urban building.",
+  },
+  "Cochin|Ernakulam|Kerala": {
+    annualMm: 3080,
+    monthlyMm: [22, 24, 42, 118, 320, 695, 650, 420, 295, 315, 145, 34],
+    designIntensityMmPerHr: 120,
+    groundwaterCategory: "safe",
+    postMonsoonWaterDepthM: 4.2,
+    soilGroup: "A",
+    jurisdiction: "INDIA_MBBL_GENERAL",
+    aquiferLabel: "Coastal Laterite & Alluvium · 4.2 mbgl",
+    waterTariffInrPerKl: 40,
+    samplePins: ["682001", "682011", "682020"],
+    insight:
+      "Abundant twin-monsoon rainfall (~3,080 mm/yr) over porous coastal laterite—Kerala Municipality Building Rules 2019 mandate storage tanks and open-well recharge.",
+  },
 };
 
 // Normalized monthly seasonal distribution curves (sum = 1.0)
@@ -352,6 +436,10 @@ const SEASONAL_CURVES: Record<string, readonly number[]> = {
   deccan: [0.004, 0.003, 0.006, 0.02, 0.052, 0.165, 0.185, 0.155, 0.23, 0.135, 0.036, 0.009],
   vidarbha: [0.012, 0.015, 0.014, 0.01, 0.017, 0.168, 0.292, 0.248, 0.158, 0.048, 0.012, 0.006],
   southKa: [0.003, 0.008, 0.016, 0.054, 0.125, 0.088, 0.105, 0.13, 0.21, 0.18, 0.064, 0.017],
+  gujarat: [0.002, 0.002, 0.002, 0.003, 0.009, 0.175, 0.375, 0.265, 0.135, 0.024, 0.006, 0.002],
+  rajasthan: [0.011, 0.013, 0.008, 0.01, 0.026, 0.102, 0.342, 0.324, 0.125, 0.023, 0.01, 0.006],
+  tamilNadu: [0.018, 0.01, 0.012, 0.025, 0.052, 0.045, 0.065, 0.085, 0.105, 0.238, 0.25, 0.095],
+  kerala: [0.008, 0.009, 0.016, 0.04, 0.102, 0.228, 0.215, 0.136, 0.094, 0.1, 0.042, 0.01],
 };
 
 function distributeMonthly(
@@ -434,6 +522,38 @@ function resolveBylawMeta(
       citation: "Cite: Maharashtra UDCPR 2020 (Urban Development Dept.)",
     };
   }
+  if (state === "Tamil Nadu") {
+    return {
+      tag: "TN CDBR 2019",
+      summary:
+        "Mandatory statewide for all buildings under Tamil Nadu Combined Development & Building Rules 2019 (pioneered in 2003).",
+      citation: "Cite: Tamil Nadu Combined Development & Building Rules, 2019",
+    };
+  }
+  if (state === "Kerala") {
+    return {
+      tag: "Kerala KMBR 2019",
+      summary:
+        "Mandatory storage & recharge structures under Kerala Municipality / Panchayat Building Rules 2019 (min 50 L/m² roof in scarcity zones).",
+      citation: "Cite: Kerala Municipality Building Rules (KMBR), 2019",
+    };
+  }
+  if (state === "Gujarat") {
+    return {
+      tag: "Gujarat GDCR 2017",
+      summary:
+        "Mandatory percolation well / RWH system under Gujarat Comprehensive General Development Control Regulations (GDCR 2017) for plots ≥ 80 m².",
+      citation: "Cite: Gujarat Comprehensive GDCR 2017 & ULB Bye-Laws",
+    };
+  }
+  if (state === "Rajasthan") {
+    return {
+      tag: "Rajasthan BBL 2020",
+      summary:
+        "Mandatory RWH tanka / recharge shaft for plots ≥ 300 m² under Rajasthan Unified Building Bye-Laws 2020 (occupancy prerequisite).",
+      citation: "Cite: Rajasthan Unified Building Bye-Laws, 2020",
+    };
+  }
   return {
     tag: "Karnataka / KSCST",
     summary:
@@ -500,7 +620,7 @@ export function resolveTalukaProfile(taluka: TalukaRecord): ResolvedTalukaProfil
     return live;
   }
 
-  // Physically grounded regional model for remaining MH & KA talukas
+  // Physically grounded regional models for the 6 live states (MH, KA, GJ, RJ, TN, KL)
   const isMH = taluka.state === "Maharashtra";
   const coastLon = 72.75 + Math.max(0, 19.8 - taluka.lat) * 0.3;
   const dCoast = taluka.lon - coastLon;
@@ -514,7 +634,47 @@ export function resolveTalukaProfile(taluka: TalukaRecord): ResolvedTalukaProfil
   let designIntensityMmPerHr: number;
   let insight: string;
 
-  if (dCoast < 0.45) {
+  if (taluka.state === "Rajasthan") {
+    // Strong West (Thar Desert ~200 mm) to SE (Hadoti/Aravalli ~850 mm) gradient
+    annualRainfallMm = Math.round(Math.max(185, Math.min(920, 190 + (taluka.lon - 70.0) * 95 + (27.5 - taluka.lat) * 28)));
+    groundwaterCategory = annualRainfallMm < 450 ? "over_exploited" : annualRainfallMm < 650 ? "critical" : "semi_critical";
+    postMonsoonWaterDepthM = annualRainfallMm < 450 ? 24.0 : 16.5;
+    soilGroup = taluka.lon < 73.5 ? "A" : "B";
+    aquiferLabel = taluka.lon < 73.5 ? "Thar Desert Alluvium / Sandstone · 20–30 mbgl" : "Aravalli Quartzite & Alluvium · 14–20 mbgl";
+    curveKey = "rajasthan";
+    designIntensityMmPerHr = 55;
+    insight = `Rajasthan semi-arid/arid monsoon (~${annualRainfallMm} mm/yr): sealed underground tankas stop >2,000 mm/yr evaporation and secure summer potable supply.`;
+  } else if (taluka.state === "Gujarat") {
+    // Strong NW (Kachchh ~380 mm) to South Gujarat (Valsad/Dang ~1,950 mm) gradient
+    annualRainfallMm = Math.round(Math.max(360, Math.min(1950, 420 + (taluka.lon - 69.5) * 165 + (24.0 - taluka.lat) * 155)));
+    groundwaterCategory = annualRainfallMm < 650 ? "over_exploited" : annualRainfallMm < 950 ? "semi_critical" : "safe";
+    postMonsoonWaterDepthM = annualRainfallMm < 700 ? 18.0 : 9.5;
+    soilGroup = taluka.lon < 71.5 ? "B" : "C";
+    aquiferLabel = taluka.lat < 22.0 ? "Deccan Basalt / Coastal Alluvium · 8–12 mbgl" : "Gujarat Alluvial Basin · 14–22 mbgl";
+    curveKey = "gujarat";
+    designIntensityMmPerHr = annualRainfallMm > 1200 ? 95 : 70;
+    insight = `Gujarat monsoon gradient (~${annualRainfallMm} mm/yr): GDCR 2017 percolation wells replenish alluvial aquifers and mitigate coastal salinity.`;
+  } else if (taluka.state === "Tamil Nadu") {
+    // Northeast monsoon dominant; coastal east (~1,150–1,400 mm) vs interior lee (~650–900 mm)
+    annualRainfallMm = Math.round(Math.max(640, Math.min(1480, 720 + (taluka.lon - 77.2) * 175 + (taluka.lat - 10.5) * 55)));
+    groundwaterCategory = annualRainfallMm < 880 ? "over_exploited" : "semi_critical";
+    postMonsoonWaterDepthM = annualRainfallMm < 880 ? 16.0 : 10.5;
+    soilGroup = taluka.lon > 79.4 ? "A" : "B";
+    aquiferLabel = taluka.lon > 79.4 ? "Coastal Sandy Alluvium · 7–11 mbgl" : "Peninsular Crystalline Gneiss · 13–19 mbgl";
+    curveKey = "tamilNadu";
+    designIntensityMmPerHr = 90;
+    insight = `Northeast monsoon (Oct–Dec) drives ~55% of annual rainfall (~${annualRainfallMm} mm/yr); statewide mandatory RWH rules apply under TN CDBR 2019.`;
+  } else if (taluka.state === "Kerala") {
+    // Humid tropical twin-monsoon (2,100–3,600 mm)
+    annualRainfallMm = Math.round(Math.max(2100, Math.min(3650, 2450 + (taluka.lat - 8.5) * 240)));
+    groundwaterCategory = "safe";
+    postMonsoonWaterDepthM = 4.5;
+    soilGroup = "A";
+    aquiferLabel = "Porous Laterite & Coastal Alluvium · 3–6 mbgl";
+    curveKey = "kerala";
+    designIntensityMmPerHr = 120;
+    insight = `Kerala twin-monsoon (~${annualRainfallMm} mm/yr) over porous laterite is ideal for open dug-well recharge and covered domestic storage under KMBR 2019.`;
+  } else if (dCoast < 0.45) {
     annualRainfallMm = Math.round(taluka.lat < 15.5 ? 3450 : 2850);
     groundwaterCategory = "safe";
     postMonsoonWaterDepthM = 5.5;
