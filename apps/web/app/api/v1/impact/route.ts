@@ -5,9 +5,11 @@ import {
 import { NextResponse } from "next/server";
 import { CSR_FUNDING_PROJECTS, RAW_WARD_IMPACT_AGGREGATES } from "../../../../lib/ecosystem-seed";
 
+export const dynamic = "force-static";
+
 /**
  * GET /api/v1/impact
- * Public Open-Data endpoint returning DPDP-compliant k-anonymised RWH impact aggregates.
+ * Statically exported Open-Data endpoint returning DPDP-compliant k-anonymised RWH impact aggregates.
  */
 export function GET() {
   const publicWards = filterPublicKAnonymousAggregates(RAW_WARD_IMPACT_AGGREGATES);
@@ -24,6 +26,7 @@ export function GET() {
 
   return NextResponse.json({
     apiVersion: "1.0",
+    consultancy: "https://onlysanket.in",
     privacyGuarantee: `DPDP Act 2023 k-anonymity applied (min ${K_ANONYMITY_MIN_INSTALLATIONS} installations per unit; ${suppressedCount} sparse unit suppressed)`,
     citations: {
       co2Factor: "CEA CO2 Baseline Database v20 (0.727 kg CO2/kWh @ 1.0 kWh/kL pumping)",
@@ -32,6 +35,5 @@ export function GET() {
     totals,
     wards: publicWards,
     csrPriorityProjectsCount: CSR_FUNDING_PROJECTS.length,
-    generatedAt: new Date().toISOString(),
   });
 }

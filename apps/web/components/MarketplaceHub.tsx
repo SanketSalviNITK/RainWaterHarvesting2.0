@@ -23,6 +23,7 @@ import {
   generateIllustrativeQuotesForRfq,
   matchLocalBusinesses,
 } from "../lib/marketplace-seed";
+import { isGoogleSheetsConnected, postToVarshaSheet } from "../lib/sheets-db";
 
 interface MarketplaceHubProps {
   profile: LiveTalukaProfile;
@@ -174,6 +175,7 @@ export function MarketplaceHub({
 
     setActiveRfq(rfq);
     setQuotes(generatedQuotes);
+    void postToVarshaSheet("submit_rfq", rfq as unknown as Record<string, unknown>);
     setTab("quotes");
   };
 
@@ -255,6 +257,7 @@ export function MarketplaceHub({
     }
     setReviewError(null);
     setReviews((prev) => [parsed.data, ...prev]);
+    void postToVarshaSheet("post_review", parsed.data as unknown as Record<string, unknown>);
     setReviewerName("");
     setReviewComment("");
   };
@@ -313,10 +316,13 @@ export function MarketplaceHub({
     }
 
     setBusinesses((prev) => [parsed.data, ...prev]);
+    void postToVarshaSheet("onboard_business", parsed.data as unknown as Record<string, unknown>);
     setObResult({
       ok: true,
       messages: [
-        `Submitted '${parsed.data.tradeName}' with status = PENDING ADMIN VERIFICATION (GST/Udyam format validated; RLS keeps unverified profiles hidden until approved).`,
+        `Submitted '${parsed.data.tradeName}' to ${
+          isGoogleSheetsConnected() ? "Google Sheets" : "local queue"
+        } with status = PENDING VERIFICATION (flip to 'verified' in Google Sheets to publish).`,
       ],
     });
     setObLegalName("");
@@ -391,10 +397,49 @@ export function MarketplaceHub({
       {tab === "directory" && (
         <div className="grid-12">
           <div className="col-span-8" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {/* Featured Consultancy Card: onlysanket.in */}
+            <div
+              className="card card-pad"
+              style={{
+                borderColor: "rgba(14, 165, 233, 0.55)",
+                background: "linear-gradient(135deg, rgba(14,165,233,0.14), rgba(14,28,48,0.95))",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+              }}
+            >
+              <div style={{ maxWidth: 520 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                  <span className="pill pill-sky">Consultancy</span>
+                  <span className="pill pill-emerald">RWH · Hydrogeology · IoT &amp; 3D Twins</span>
+                </div>
+                <h3 style={{ margin: 0, fontSize: 16 }}>
+                  Custom RWH Engineering &amp; Digital Twin Consultancy — onlysanket.in
+                </h3>
+                <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--muted-fg)", lineHeight: 1.45 }}>
+                  Need site-specific rainwater harvesting feasibility studies, campus/society RWH audits, KSCST/IS 15797
+                  compliance consulting, or IoT monitoring deployments? Connect directly under the Consultancy section on{" "}
+                  <strong style={{ color: "var(--fg)" }}>onlysanket.in</strong>.
+                </p>
+              </div>
+              <a
+                href="https://onlysanket.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                style={{ textDecoration: "none", padding: "9px 14px", whiteSpace: "nowrap" }}
+              >
+                Visit onlysanket.in (Consultancy) ↗
+              </a>
+            </div>
+
             <div className="subcard" style={{ borderColor: "rgba(56,189,248,0.35)", fontSize: 12 }}>
-              <strong style={{ color: "#38bdf8" }}>Illustrative Verified Directory (Phase 3 Sandbox):</strong>{" "}
-              Spatial matching uses PostGIS-compatible service-area polygons &amp; GSTIN/Udyam verification rules from{" "}
-              <span className="mono">supabase/migrations/0004_marketplace.sql</span>.
+              <strong style={{ color: "#38bdf8" }}>Google Sheets Serverless Database:</strong>{" "}
+              Verified installers, RFQs, and reviews sync with your Google Sheet via{" "}
+              <span className="mono">infra/google-sheets/Code.gs</span> (currently{" "}
+              <strong>{isGoogleSheetsConnected() ? "live Google Sheets" : "local preview mode"}</strong>).
             </div>
 
             {matchedBusinesses.map(({ business: biz, matchScore, matchReason }) => {

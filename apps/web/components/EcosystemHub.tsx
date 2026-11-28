@@ -14,6 +14,7 @@ import {
   RAW_WARD_IMPACT_AGGREGATES,
   SCHOOL_CHALLENGE_LEADERBOARD,
 } from "../lib/ecosystem-seed";
+import { isGoogleSheetsConnected, postToVarshaSheet, withBasePath } from "../lib/sheets-db";
 
 interface EcosystemHubProps {
   onBackToMap: () => void;
@@ -75,25 +76,20 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
   const handleTestIngestApi = async () => {
     setPosting(true);
     try {
-      const res = await fetch("/api/v1/iot/ingest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          deviceUid: "ESP32-VARSHA-HOME-01",
-          sensorModel: "esp32_ultrasonic_v1",
-          recordedAt: new Date().toISOString(),
-          distanceCm,
-          tankHeightCm,
-          sensorOffsetCm: 15,
-          tankCapacityLitres: tankCapacityL,
-          batteryMv,
-          rssiDbm: -64,
-        }),
+      const result = await postToVarshaSheet("iot_ingest", {
+        deviceUid: "ESP32-VARSHA-HOME-01",
+        sensorModel: "esp32_ultrasonic_v1",
+        recordedAt: new Date().toISOString(),
+        distanceCm,
+        tankHeightCm,
+        sensorOffsetCm: 15,
+        tankCapacityLitres: tankCapacityL,
+        batteryMv,
+        rssiDbm: -64,
       });
-      const json = (await res.json()) as Record<string, unknown>;
-      setApiResponse(`HTTP ${res.status} · ${JSON.stringify(json.telemetry)}`);
-    } catch (err) {
-      setApiResponse(err instanceof Error ? err.message : "Ingest request failed");
+      setApiResponse(
+        `${result.mode === "google_sheets" ? "Google Sheets" : "Local Queue"} · ${result.message} · ${JSON.stringify(telemetry)}`,
+      );
     } finally {
       setPosting(false);
     }
@@ -107,7 +103,10 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
           : p,
       ),
     );
-    setPledgeMessage(`✓ Simulated CSR grant pledge of ${formatInr(amountInr)} recorded.`);
+    void postToVarshaSheet("csr_pledge", { projectId, amountInr });
+    setPledgeMessage(
+      `✓ CSR grant pledge of ${formatInr(amountInr)} recorded (${isGoogleSheetsConnected() ? "Google Sheets" : "local preview"}).`,
+    );
   };
 
   const alertPillClass =
@@ -333,10 +332,10 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
                 className="btn btn-primary"
                 style={{ padding: "8px 14px" }}
               >
-                {posting ? "Sending…" : "POST to /api/v1/iot/ingest →"}
+                {posting ? "Syncing…" : "Log Reading to Google Sheets →"}
               </button>
               <a
-                href="/api/v1/impact"
+                href={withBasePath("/api/v1/impact/")}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-outline"
@@ -400,7 +399,7 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
           <div className="card card-pad">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
               <h2 style={{ margin: 0, fontSize: 15 }}>Municipal Ward Compliance &amp; Recharge Impact</h2>
-              <a href="/api/v1/impact" target="_blank" rel="noreferrer" className="btn btn-outline" style={{ textDecoration: "none" }}>
+              <a href={withBasePath("/api/v1/impact/")} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ textDecoration: "none" }}>
                 GET /api/v1/impact (Open JSON) ↗
               </a>
             </div>

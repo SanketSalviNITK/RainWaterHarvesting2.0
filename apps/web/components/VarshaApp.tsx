@@ -15,6 +15,7 @@ import { IndiaColdMap } from "./IndiaColdMap";
 import { MarketplaceHub } from "./MarketplaceHub";
 import { RwhCalculator } from "./RwhCalculator";
 import { StepwellLoader } from "./StepwellLoader";
+import { isGoogleSheetsConnected, withBasePath } from "../lib/sheets-db";
 
 export function VarshaApp() {
   const [locale, setLocale] = useState<Locale>("en");
@@ -34,7 +35,7 @@ export function VarshaApp() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/data/india-talukas-mercator.json")
+    fetch(withBasePath("/data/india-talukas-mercator.json"))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<IndiaMapBundle>;
@@ -165,6 +166,16 @@ export function VarshaApp() {
             >
               ↻ {messages.replayLoader}
             </button>
+
+            <a
+              href="https://onlysanket.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              style={{ textDecoration: "none", color: "#38bdf8", borderColor: "rgba(56,189,248,0.4)" }}
+            >
+              Consultancy · onlysanket.in ↗
+            </a>
           </div>
         </header>
 
@@ -217,6 +228,47 @@ export function VarshaApp() {
             <EcosystemHub onBackToMap={() => setView("map")} />
           ) : null}
         </main>
+
+        <footer
+          className="card no-print"
+          style={{
+            padding: "12px 16px",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
+            fontSize: 12,
+            color: "var(--muted-fg)",
+          }}
+        >
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
+            <span>
+              <strong style={{ color: "var(--fg)" }}>Consultancy:</strong>{" "}
+              <a
+                href="https://onlysanket.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 700, textDecoration: "underline" }}
+              >
+                onlysanket.in ↗
+              </a>{" "}
+              (RWH Engineering, Hydrological Advisory &amp; 3D Digital Twins)
+            </span>
+          </div>
+          <div className="mono" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, fontSize: 11 }}>
+            <span className={`pill ${isGoogleSheetsConnected() ? "pill-emerald" : "pill-sky"}`}>
+              DB: {isGoogleSheetsConnected() ? "Google Sheets Connected" : "Google Sheets Ready (Local Mode)"}
+            </span>
+            <a
+              href="https://github.com/SanketSalviNITK/RainWaterHarvesting2.0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Pages Source ↗
+            </a>
+          </div>
+        </footer>
       </div>
     </>
   );

@@ -1,6 +1,5 @@
-# Public & IoT API Routes (`apps/web/app/api/v1/`)
+# Public Static API Routes (`apps/web/app/api/v1/`)
 
-Phase 4 Next.js Route Handlers:
+- `GET /api/v1/impact` — Statically exported (`force-static`) DPDP Act 2023 k-anonymised (`installationCount >= 5`) ward/city RWH impact JSON, hosted cleanly on GitHub Pages.
 
-- `GET /api/v1/impact` — Returns DPDP Act 2023 k-anonymised (`installationCount >= 5`) ward/city RWH impact aggregates, CO₂ avoided (CEA `0.727 kg CO2/kWh`), and water-stressed CSR project counts. Never exposes individual household locations or PII.
-- `POST /api/v1/iot/ingest` — Validates incoming ESP32 waterproof ultrasonic tank-level payloads via `@varsha/data-contracts` (`SensorReadingPayloadSchema`) and computes fill %, litres stored, and overflow/low-battery alerts.
+> Dynamic writes (RFQs, business onboarding, verified reviews, taluka data requests, CSR pledges, and ESP32 IoT telemetry ingest) are handled serverlessly via **Google Sheets + Apps Script** ([`infra/google-sheets/Code.gs`](../../../../infra/google-sheets/Code.gs)).

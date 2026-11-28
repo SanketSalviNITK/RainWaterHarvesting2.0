@@ -21,6 +21,7 @@ import {
   type ResolvedTalukaProfile,
 } from "@varsha/map-kit";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { postToVarshaSheet } from "../lib/sheets-db";
 
 interface IndiaColdMapProps {
   bundle: IndiaMapBundle;
@@ -906,13 +907,20 @@ export function IndiaColdMap({
                 type="button"
                 className="btn btn-amber"
                 style={{ padding: "8px 14px" }}
-                onClick={() =>
-                  setRequestNotice(
-                    `✓ Logged Phase 2 priority request for ${
-                      displayedProfile?.taluka.name ?? stateOnlyFallback?.stateName ?? "region"
-                    }`,
-                  )
-                }
+                onClick={() => {
+                  const targetName =
+                    displayedProfile?.taluka.name ?? stateOnlyFallback?.stateName ?? "region";
+                  void postToVarshaSheet("request_data", {
+                    talukaName: displayedProfile?.taluka.name ?? "",
+                    districtName: displayedProfile?.taluka.district ?? "",
+                    stateName: displayedProfile?.taluka.state ?? stateOnlyFallback?.stateName ?? "",
+                    futureDataSlot:
+                      displayedProfile?.status === "pending"
+                        ? displayedProfile.futureDataSlot
+                        : stateOnlyFallback?.slot ?? "",
+                  });
+                  setRequestNotice(`✓ Logged data request for ${targetName} (Google Sheets queue)`);
+                }}
               >
                 + {messages.requestDataCta}
               </button>

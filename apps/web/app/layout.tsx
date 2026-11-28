@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").trim();
+
 export const metadata: Metadata = {
   title: "Varsha — India Rainfall Cold Map & Explainable Rainwater Harvesting Platform",
   description:
-    "Explore India's taluka-level rainfall cold map with cited hydrology and design standards-compliant rainwater harvesting systems (BIS IS 15797, KSCST, CGWB, BWSSB, UDCPR).",
-  manifest: "/manifest.webmanifest",
+    "Explore India's taluka-level rainfall cold map with cited hydrology, design standards-compliant RWH systems (BIS IS 15797, KSCST, CGWB, BWSSB, UDCPR), and access RWH consultancy via onlysanket.in.",
+  manifest: `${basePath}/manifest.webmanifest`,
 };
 
 export const viewport: Viewport = {
