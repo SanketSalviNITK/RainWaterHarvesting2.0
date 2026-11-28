@@ -51,7 +51,7 @@ export interface UiMessages {
 }
 
 const EN: UiMessages = {
-  brandName: "Varsha",
+  brandName: "Megh Map",
   brandTagline: "India Top-Down Rainfall Cold Map & Explainable RWH Platform",
   navMap: "India Cold Map",
   navCalculator: "RWH Calculator",
@@ -61,7 +61,8 @@ const EN: UiMessages = {
   replayLoader: "Replay Loader",
   skipLoader: "Skip",
   monsoonFact: "Cited Monsoon Fact",
-  searchPlaceholder: "Search any of 2,253 Indian talukas or PIN (e.g. Paud, Baramati, Bangalore, Jaipur)…",
+  searchPlaceholder:
+    "Search any of 2,253 Indian talukas or PIN (e.g. Paud, Baramati, Bangalore, Jaipur)…",
   filterAll: "All",
   filterLive: "Live",
   filterPending: "Pending",
@@ -102,7 +103,7 @@ const EN: UiMessages = {
 
 const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
   hi: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघ मैप (Megh Map)",
     brandTagline: "भारत वर्षा कोल्ड मैप एवं प्रमाणित वर्षा जल संचयन मंच",
     navMap: "भारत कोल्ड मैप",
     navCalculator: "RWH कैलकुलेटर",
@@ -132,7 +133,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     closeDrawer: "बंद करें",
   },
   mr: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघ मॅप (Megh Map)",
     brandTagline: "भारत पर्जन्य कोल्ड मॅप आणि प्रमाणित रेनवॉटर हार्वेस्टिंग मंच",
     navMap: "भारत कोल्ड मॅप",
     navCalculator: "RWH कॅल्क्युलेटर",
@@ -162,7 +163,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     closeDrawer: "बंद करा",
   },
   kn: {
-    brandName: "ವರ್ಷ (Varsha)",
+    brandName: "ಮೇಘ ಮ್ಯಾಪ್ (Megh Map)",
     brandTagline: "ಭಾರತದ ಮಳೆ ಕೋಲ್ಡ್ ಮ್ಯಾಪ್ ಮತ್ತು ಮಳೆನೀರು ಕೊಯ್ಲು ವೇದಿಕೆ",
     navMap: "ಭಾರತ ಮಳೆ ನಕ್ಷೆ",
     navCalculator: "RWH ಕ್ಯಾಲ್ಕುಲೇಟರ್",
@@ -182,7 +183,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "ಲೆಕ್ಕಾಚಾರ ಹೇಗೆ? (ಆಧಾರ ನೋಡಿ)",
   },
   ta: {
-    brandName: "வர்ஷா (Varsha)",
+    brandName: "மேக் மேப் (Megh Map)",
     brandTagline: "இந்திய மழைப்பொழிவு வரைபடம் மற்றும் மழைநீர் சேகரிப்பு தளம்",
     navMap: "இந்திய மழை வரைபடம்",
     navCalculator: "RWH கணக்கீட்டாளர்",
@@ -199,7 +200,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "எப்படி கணக்கிடப்பட்டது?",
   },
   te: {
-    brandName: "వర్ష (Varsha)",
+    brandName: "మేఘ్ మ్యాప్ (Megh Map)",
     brandTagline: "భారత వర్షపాత మ్యాప్ మరియు వర్షపు నీటి సంరక్షణ వేదిక",
     navMap: "భారత వర్ష మ్యాప్",
     navCalculator: "RWH కాలిక్యులేటర్",
@@ -215,7 +216,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "లెక్కింపు ఎలా జరిగింది?",
   },
   ml: {
-    brandName: "വർഷ (Varsha)",
+    brandName: "മേഘ് മാപ്പ് (Megh Map)",
     brandTagline: "ഇന്ത്യൻ മഴ മാപ്പും മഴവെള്ള സംഭരണ രൂപകൽപ്പന പ്ലാറ്റ്‌ഫോമും",
     navMap: "ഇന്ത്യൻ മഴ മാപ്പ്",
     navCalculator: "RWH കാൽക്കുലേറ്റർ",
@@ -231,7 +232,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "കണക്കുകൂട്ടൽ എങ്ങനെ?",
   },
   gu: {
-    brandName: "વર્ષા (Varsha)",
+    brandName: "મેઘ મેપ (Megh Map)",
     brandTagline: "ભારત વરસાદ કોલ્ડ મેપ અને વરસાદી પાણી સંગ્રહ પ્લેટફોર્મ",
     navMap: "ભારત કોલ્ડ મેપ",
     navCalculator: "RWH કેલ્ક્યુલેટર",
@@ -247,7 +248,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "ગણતરી કેવી રીતે થઈ?",
   },
   bn: {
-    brandName: "বর্ষা (Varsha)",
+    brandName: "মেঘ ম্যাপ (Megh Map)",
     brandTagline: "ভারতের বৃষ্টিপাত কোল্ড ম্যাপ ও বৃষ্টির জল সংরক্ষণ প্ল্যাটফর্ম",
     navMap: "ভারত কোল্ড ম্যাপ",
     navCalculator: "RWH ক্যালকুলেটর",
@@ -263,7 +264,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "কিভাবে হিসাব করা হলো?",
   },
   pa: {
-    brandName: "ਵਰਸ਼ਾ (Varsha)",
+    brandName: "ਮੇਘ ਮੈਪ (Megh Map)",
     brandTagline: "ਭਾਰਤ ਮੀਂਹ ਕੋਲਡ ਮੈਪ ਅਤੇ ਮੀਂਹ ਦੇ ਪਾਣੀ ਦੀ ਸੰਭਾਲ ਪਲੇਟਫਾਰਮ",
     navMap: "ਭਾਰਤ ਕੋਲਡ ਮੈਪ",
     navCalculator: "RWH ਕੈਲਕੁਲੇਟਰ",
@@ -276,7 +277,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     designRoofCta: "ਇੱਥੇ ਛੱਤ ਡਿਜ਼ਾਈਨ ਕਰੋ →",
   },
   or: {
-    brandName: "ବର୍ଷା (Varsha)",
+    brandName: "ମେଘ ମ୍ୟାପ୍ (Megh Map)",
     brandTagline: "ଭାରତ ବର୍ଷା କୋଲ୍ଡ ମ୍ୟାପ୍ ଏବଂ ବର୍ଷାଜଳ ସଂରକ୍ଷଣ ପ୍ଲାଟଫର୍ମ",
     navMap: "ଭାରତ କୋଲ୍ଡ ମ୍ୟାପ୍",
     navCalculator: "RWH କାଲକୁଲେଟର",
@@ -286,7 +287,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     designRoofCta: "ଏଠାରେ ଛାତ ଡିଜାଇନ୍ କରନ୍ତୁ →",
   },
   as: {
-    brandName: "বৰ্ষা (Varsha)",
+    brandName: "মেঘ মেপ (Megh Map)",
     brandTagline: "ভাৰতৰ বৰষুণৰ মানচিত্ৰ আৰু বৰষুণৰ পানী সংৰক্ষণ মঞ্চ",
     navMap: "ভাৰত কোল্ড মেপ",
     navCalculator: "RWH কেলকুলেটৰ",
@@ -296,7 +297,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     designRoofCta: "ইয়াত ছাদ ডিজাইন কৰক →",
   },
   ur: {
-    brandName: "ورشا (Varsha)",
+    brandName: "میگھ میپ (Megh Map)",
     brandTagline: "بھارت بارش کولڈ میپ اور برسات کے پانی کے تحفظ کا پلیٹ فارم",
     navMap: "بھارت کولڈ میپ",
     navCalculator: "RWH کیلکولیٹر",
@@ -312,7 +313,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     howCalculatedBtn: "حساب کیسے لگایا گیا؟",
   },
   kok: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघ मॅप (Megh Map)",
     navMap: "भारत पावस नकाशो",
     navCalculator: "RWH गणकयंत्र",
     navTwin3d: "3D डिजिटल ट्विन",
@@ -321,7 +322,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     designRoofCta: "हांगा छत डिझाइन करा →",
   },
   mai: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघ मैप (Megh Map)",
     navMap: "भारत वर्षा नक्शा",
     navCalculator: "RWH कैलकुलेटर",
     navTwin3d: "3D डिजिटल ट्विन",
@@ -329,7 +330,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "इकोसिस्टम",
   },
   ne: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघ म्याप (Megh Map)",
     navMap: "भारत वर्षा नक्सा",
     navCalculator: "RWH क्याल्कुलेटर",
     navTwin3d: "3D डिजिटल ट्विन",
@@ -337,7 +338,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "इकोसिस्टम",
   },
   brx: {
-    brandName: "बर्षा (Varsha)",
+    brandName: "मेघ मेप (Megh Map)",
     navMap: "भारत अखा नक्सा",
     navCalculator: "RWH सानखान्थि",
     navTwin3d: "3D डिजिटल टुइन",
@@ -345,7 +346,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "इकोसिस्टम",
   },
   doi: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघ मैप (Megh Map)",
     navMap: "भारत बरखा नक्शा",
     navCalculator: "RWH कैलकुलेटर",
     navTwin3d: "3D डिजिटल ट्विन",
@@ -353,7 +354,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "इकोसिस्टम",
   },
   sa: {
-    brandName: "वर्षा (Varsha)",
+    brandName: "मेघमानचित्रम् (Megh Map)",
     brandTagline: "भारतवृष्टिमानचित्रं जलसंग्रहणमञ्चश्च",
     navMap: "भारतवृष्टिमानचित्रम्",
     navCalculator: "जलगणकयन्त्रम्",
@@ -362,7 +363,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "परितन्त्रम्",
   },
   mni: {
-    brandName: "ꯚꯔꯁꯥ (Varsha)",
+    brandName: "ꯃꯦꯘ ꯃꯦꯞ (Megh Map)",
     navMap: "India ꯅꯣꯡ ꯃꯦꯞ",
     navCalculator: "RWH ꯀꯦꯜꯀꯨꯂꯦꯇꯔ",
     navTwin3d: "3D ꯗꯤꯖꯤꯇꯦꯜ ꯇ꯭ꯋꯤꯟ",
@@ -370,7 +371,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "ꯏꯀꯣꯁꯤꯁ꯭ꯇꯦꯝ",
   },
   sat: {
-    brandName: "ᱵᱚᱨᱥᱟ (Varsha)",
+    brandName: "ᱢᱮᱜᱷ ᱢᱮᱯ (Megh Map)",
     navMap: "ᱵᱷᱟᱨᱚᱛ ᱫᱟᱜ ᱱᱚᱠᱥᱟ",
     navCalculator: "RWH ᱦᱤᱥᱟᱹᱵᱽ",
     navTwin3d: "3D ᱰᱤᱡᱤᱴᱟᱞ ᱴᱩᱭᱤᱱ",
@@ -378,7 +379,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "ᱤᱠᱚᱥᱤᱥᱴᱚᱢ",
   },
   ks: {
-    brandName: "ورشا (Varsha)",
+    brandName: "میگھ میپ (Megh Map)",
     navMap: "ہندوستان رود میپ",
     navCalculator: "RWH کیلکولیٹر",
     navTwin3d: "3D ڈیجیٹل ٹوئن",
@@ -386,7 +387,7 @@ const OVERRIDES: Partial<Record<Locale, Partial<UiMessages>>> = {
     navEcosystem: "ایکو سسٹم",
   },
   sd: {
-    brandName: "ورشا (Varsha)",
+    brandName: "ميگھ ميپ (Megh Map)",
     navMap: "ڀارت برسات نقشو",
     navCalculator: "RWH ڪيلڪيوليٽر",
     navTwin3d: "3D ڊجيٽل ٽوئن",

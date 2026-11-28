@@ -83,7 +83,7 @@ export function VarshaApp() {
         <header className="varsha-header no-print">
           <div className="brand-row">
             <div className="brand-mark" aria-hidden="true">
-              व
+              M
             </div>
             <div>
               <h1 className="brand-title">{messages.brandName}</h1>

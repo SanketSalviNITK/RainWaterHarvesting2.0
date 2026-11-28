@@ -1,7 +1,7 @@
-# Deploying Varsha on GitHub Pages + Google Sheets + `onlysanket.in`
+# Deploying Megh Map on GitHub Pages + Google Sheets + `onlysanket.in`
 
 ## 1. Live GitHub Pages URL
-Once `.github/workflows/deploy-pages.yml` finishes running on `main`, Varsha is published statically at:
+Once `.github/workflows/deploy-pages.yml` finishes running on `main`, **Megh Map** is published statically at:
 
 - **Live App:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/`
 - **Public Open Impact JSON:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/api/v1/impact/`
@@ -10,14 +10,14 @@ Once `.github/workflows/deploy-pages.yml` finishes running on `main`, Varsha is 
 Follow [`infra/google-sheets/README.md`](../../infra/google-sheets/README.md):
 1. Paste [`infra/google-sheets/Code.gs`](../../infra/google-sheets/Code.gs) into your Google Sheet's Apps Script editor and run `setupVarshaSheets()`.
 2. Deploy as Web App (`Execute as: Me`, `Who has access: Anyone`).
-3. Add `NEXT_PUBLIC_GSHEETS_WEBAPP_URL` under **GitHub Repo → Settings → Secrets and variables → Actions → Variables** and re-run **Deploy Varsha to GitHub Pages**.
+3. Add `NEXT_PUBLIC_GSHEETS_WEBAPP_URL` under **GitHub Repo → Settings → Secrets and variables → Actions → Variables** and re-run **Deploy Megh Map to GitHub Pages**.
 
-## 3. Linking Varsha Under the Consultancy Section of `onlysanket.in`
-Drop this clean card snippet into the **Consultancy** section of `onlysanket.in` so visitors can launch Varsha directly (and Varsha links right back to `https://onlysanket.in` under Consultancy!):
+## 3. Linking Megh Map Under the Consultancy Section of `onlysanket.in`
+Drop this clean card snippet into the **Consultancy** section of `onlysanket.in` so visitors can launch Megh Map directly (and Megh Map links right back to `https://onlysanket.in` under Consultancy!):
 
 ```html
 <section class="consultancy-project">
-  <h3>Varsha — India Rainwater Harvesting Platform &amp; 3D Simulator</h3>
+  <h3>Megh Map — India Rainwater Harvesting Platform &amp; 3D Simulator</h3>
   <p>
     Interactive pan-India taluka rainfall cold map (2,253 talukas), BIS IS 15797 &amp; KSCST
     explainable RWH calculator, 3D building digital twin, and verified installer directory.
@@ -27,7 +27,7 @@ Drop this clean card snippet into the **Consultancy** section of `onlysanket.in`
     target="_blank"
     rel="noopener noreferrer"
   >
-    Launch Varsha RWH Platform ↗
+    Launch Megh Map ↗
   </a>
 </section>
 ```

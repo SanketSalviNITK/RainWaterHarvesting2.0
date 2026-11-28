@@ -1,4 +1,4 @@
-name: Deploy Varsha to GitHub Pages
+name: Deploy Megh Map to GitHub Pages
 
 on:
   push:

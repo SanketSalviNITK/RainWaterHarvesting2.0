@@ -1,8 +1,8 @@
 {
-  "name": "Varsha — India Rainwater Harvesting Platform",
-  "short_name": "Varsha RWH",
-  "description": "Pan-India rainfall cold map and cited rainwater harvesting design calculator for India.",
-  "start_url": "/",
+  "name": "Megh Map — India Rainwater Harvesting Platform",
+  "short_name": "Megh Map",
+  "description": "Pan-India rainfall cold map, 3D digital twin, and cited rainwater harvesting platform by onlysanket.in.",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#081220",
   "theme_color": "#0ea5e9",

@@ -571,7 +571,7 @@ export function DigitalTwin3D({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `varsha-rwh-3d-design-${profile.taluka.name.toLowerCase().replace(/\s+/g, "-")}.json`;
+    a.download = `megh-map-3d-design-${profile.taluka.name.toLowerCase().replace(/\s+/g, "-")}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };

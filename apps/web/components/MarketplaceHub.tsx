@@ -585,7 +585,7 @@ export function MarketplaceHub({
                   <strong>{activeRfq.id}</strong> · RLS Policy: Each installer submitted blindly without seeing competitors&apos; pricing.
                 </span>
                 <span className="mono" style={{ color: "#38bdf8" }}>
-                  Varsha SOR Benchmark: {formatInr(activeRfq.engineCapexMidInr)}
+                  Megh Map SOR Benchmark: {formatInr(activeRfq.engineCapexMidInr)}
                 </span>
               </div>
 

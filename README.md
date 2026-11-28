@@ -1,4 +1,8 @@
-# Varsha (RainWaterHarvesting2.0)
+# Megh Map (RainWaterHarvesting2.0)
+
+> **Live GitHub Pages App:** https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/  
+> **Consultancy:** [onlysanket.in](https://onlysanket.in)  
+> **Internal Workspace Scope:** `@varsha/*` (kept stable for zero package-import churn; all user-facing surfaces are branded **Megh Map**).
 
 > **Assumptions made while scaffolding Phase 0 (please review & adjust):**
 > 1. **Working name & npm scope:** Selected **Varsha** (`@varsha/*`) as the working name inside the `RainWaterHarvesting2.0` repository. Renaming later only requires updating `package.json` scopes and prose.

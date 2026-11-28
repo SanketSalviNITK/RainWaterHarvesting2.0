@@ -1,11 +1,11 @@
 /**
  * =============================================================================
- * Varsha (RainWaterHarvesting2.0) — Google Sheets Database Backend (Apps Script)
+ * Megh Map (RainWaterHarvesting2.0) — Google Sheets Database Backend (Apps Script)
  * =============================================================================
  * Zero-cost serverless database for GitHub Pages static deployment.
  *
  * Setup (5 minutes):
- * 1. Create a new Google Sheet named "Varsha_RWH_Database".
+ * 1. Create a new Google Sheet named "MeghMap_RWH_Database".
  * 2. Open Extensions -> Apps Script, delete default code, and paste this file.
  * 3. Run `setupVarshaSheets()` once to auto-create all 7 database tabs + headers.
  * 4. Click Deploy -> New deployment -> Web app:
@@ -150,7 +150,7 @@ function doGet(e) {
 
   return jsonOut({
     ok: true,
-    service: "Varsha Google Sheets Backend",
+    service: "Megh Map Google Sheets Backend",
     consultancy: "https://onlysanket.in",
     sheets: Object.keys(SHEET_SCHEMAS),
   });

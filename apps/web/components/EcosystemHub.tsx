@@ -119,7 +119,7 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
           : "pill-rose";
 
   return (
-    <section aria-label="Varsha Phase 4 Ecosystem Hub" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <section aria-label="Megh Map Ecosystem Hub" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {/* Sub-header */}
       <div className="card" style={{ padding: "12px 16px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>

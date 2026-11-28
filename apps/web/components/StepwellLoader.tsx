@@ -51,7 +51,7 @@ export function StepwellLoader({ visible, onDismiss, messages }: StepwellLoaderP
       className="loader-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Loading Varsha India Rainfall Cold Map"
+      aria-label="Loading Megh Map — India Rainfall Cold Map"
     >
       <div
         style={{
@@ -109,8 +109,8 @@ export function StepwellLoader({ visible, onDismiss, messages }: StepwellLoaderP
                 fill="#38bdf8"
               />
             </g>
-            <text x="70" y="83" textAnchor="middle" fontSize="22" fontWeight="700" fill="#f0f9ff">
-              व
+            <text x="70" y="84" textAnchor="middle" fontSize="22" fontWeight="800" fill="#f0f9ff">
+              M
             </text>
           </svg>
         </div>
