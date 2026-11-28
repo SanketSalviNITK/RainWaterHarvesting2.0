@@ -114,6 +114,19 @@ a:focus-visible {
   }
 }
 
+@keyframes pipeFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-pipe-flow {
+  animation: pipeFlow 0.7s linear infinite;
+}
+
 .anim-drop {
   animation: dropFall 1.3s ease-in infinite;
 }
@@ -131,7 +144,8 @@ a:focus-visible {
   .anim-drop,
   .anim-ripple-1,
   .anim-ripple-2,
-  .anim-fill {
+  .anim-fill,
+  .anim-pipe-flow {
     animation: none !important;
   }
 }

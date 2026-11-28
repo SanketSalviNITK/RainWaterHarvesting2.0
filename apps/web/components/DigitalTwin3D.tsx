@@ -125,32 +125,56 @@ export function DigitalTwin3D({
     return () => window.clearInterval(id);
   }, [playing, speed]);
 
+  const sumpSpec = design.sumpDimensionOptions[1] ?? design.sumpDimensionOptions[0];
+  const ringWellSpec =
+    design.ringWellOptions.find((w) => w.diameterM === 1.2) ?? design.ringWellOptions[0];
+
+  // Realistic 5-day infiltrating recharge head inside the hollow precast RCC ring well
+  const ringWellState = useMemo(() => {
+    const wellCap = Math.max(2500, ringWellSpec?.effectiveVolumeLitres ?? 3400);
+    const decayWeights = [1.0, 0.65, 0.4, 0.22, 0.1];
+    let headLitres = 0;
+    for (let k = 0; k < decayWeights.length; k++) {
+      const idx = (dayIndex - k + 365) % 365;
+      const step = dailySteps[idx];
+      const w = decayWeights[k] ?? 0;
+      if (step) headLitres += step.overflowToRechargeLitres * w;
+    }
+    const todayOverflow = currentDay?.overflowToRechargeLitres ?? 0;
+    const fillPct = Math.min(94, Math.round((headLitres / wellCap) * 100));
+    return {
+      todayOverflow,
+      headLitres: Math.round(headLitres),
+      fillPct,
+      isOverflowing: todayOverflow > 0,
+      isPercolating: headLitres > 50,
+    };
+  }, [dailySteps, dayIndex, currentDay, ringWellSpec]);
+
   // Three.js WebGL scene refs
   const mountRef = useRef<HTMLDivElement | null>(null);
   const orbitRef = useRef({ theta: 0.72, phi: 1.02, radius: 34, targetY: 1.5 });
   const simStateRef = useRef({
     rainMm: currentDay?.rainfallMm ?? 0,
     fillPct: currentDay?.tankFillPct ?? 50,
-    overflowing: (currentDay?.overflowToRechargeLitres ?? 0) > 0,
+    wellFillPct: ringWellState.fillPct,
+    overflowing: ringWellState.isOverflowing,
   });
 
   useEffect(() => {
     simStateRef.current = {
       rainMm: currentDay?.rainfallMm ?? 0,
       fillPct: currentDay?.tankFillPct ?? 50,
-      overflowing: (currentDay?.overflowToRechargeLitres ?? 0) > 0,
+      wellFillPct: ringWellState.fillPct,
+      overflowing: ringWellState.isOverflowing,
     };
-  }, [currentDay]);
+  }, [currentDay, ringWellState]);
 
   useEffect(() => {
     if (cameraPreset === "iso") orbitRef.current = { theta: 0.72, phi: 1.02, radius: 34, targetY: 1.5 };
     if (cameraPreset === "top") orbitRef.current = { theta: 0.01, phi: 0.16, radius: 36, targetY: 0 };
     if (cameraPreset === "cutaway") orbitRef.current = { theta: 1.15, phi: 1.38, radius: 27, targetY: -0.8 };
   }, [cameraPreset]);
-
-  const sumpSpec = design.sumpDimensionOptions[1] ?? design.sumpDimensionOptions[0];
-  const ringWellSpec =
-    design.ringWellOptions.find((w) => w.diameterM === 1.2) ?? design.ringWellOptions[0];
 
   // Mount & rebuild Three.js 3D Digital Twin whenever geometry/placement/design changes
   useEffect(() => {
@@ -452,12 +476,12 @@ export function DigitalTwin3D({
       camera.lookAt(1.5, targetY, 0);
 
       // Update live tank & recharge water levels from Time-Machine
-      const { rainMm, fillPct, overflowing } = simStateRef.current;
+      const { rainMm, fillPct, wellFillPct } = simStateRef.current;
       const levelRatio = Math.max(0.04, fillPct / 100);
       sumpWaterMesh.scale.y = levelRatio;
       sumpWaterMesh.position.y = -sD - 0.1 + (sD * 0.92 * levelRatio) / 2 + 0.06;
 
-      const wellLevel = overflowing ? 0.85 : rainMm > 5 ? 0.52 : 0.18;
+      const wellLevel = Math.max(0.03, wellFillPct / 100);
       wellWaterMesh.scale.y = wellLevel;
       wellWaterMesh.position.y = -rwD + (rwD * 0.85 * wellLevel) / 2;
 
@@ -644,8 +668,14 @@ export function DigitalTwin3D({
                   📅 <strong>{currentDay.label}</strong>
                 </span>
                 <span>🌧 {currentDay.rainfallMm} mm/day</span>
-                <span style={{ color: "#34d399" }}>
+                <span style={{ color: "#38bdf8" }}>
                   💧 Sump {currentDay.tankFillPct}% ({formatIndianNumber(currentDay.tankVolumeLitres)} L)
+                </span>
+                <span style={{ color: ringWellState.isOverflowing ? "#34d399" : "var(--muted-fg)" }}>
+                  ↻ Ring Well {ringWellState.fillPct}%
+                  {ringWellState.isOverflowing
+                    ? ` (+${formatIndianNumber(ringWellState.todayOverflow)} L overflow)`
+                    : ""}
                 </span>
               </div>
             )}
@@ -658,40 +688,126 @@ export function DigitalTwin3D({
               />
             ) : (
               /* Automatic 2D Engineering Fallback View (ADR-0003) */
-              <svg viewBox="0 0 640 380" style={{ width: "100%", height: 455, display: "block" }}>
-                <rect x="0" y="0" width="640" height="230" fill="#071930" />
-                <rect x="0" y="230" width="640" height="150" fill="#0f2338" />
-                <line x1="0" y1="230" x2="640" y2="230" stroke="#38bdf8" strokeWidth="1.5" />
+              <svg viewBox="0 0 640 390" style={{ width: "100%", height: 455, display: "block" }}>
+                {/* Sky & Underground Soil Strata */}
+                <rect x="0" y="0" width="640" height="225" fill="#071930" />
+                <rect x="0" y="225" width="640" height="165" fill="#0f2338" />
+                <line x1="0" y1="225" x2="640" y2="225" stroke="#38bdf8" strokeWidth="1.5" />
+
+                {/* Live Rain Streaks when raining */}
+                {(currentDay?.rainfallMm ?? 0) > 0.2 && (
+                  <g stroke="#7dd3fc" strokeWidth="1.5" strokeDasharray="6 10" opacity={Math.min(0.9, 0.35 + (currentDay?.rainfallMm ?? 0) / 30)}>
+                    {[90, 125, 160, 195, 230, 265].map((rx) => (
+                      <line key={rx} x1={rx + 12} y1="36" x2={rx} y2="96" className="anim-pipe-flow" />
+                    ))}
+                  </g>
+                )}
+
                 {/* House elevation */}
-                <rect x="70" y="105" width="210" height="125" fill="#1e3552" stroke="#38bdf8" strokeWidth="1.5" />
-                <rect x="64" y="96" width="222" height="12" fill="#94a3b8" />
-                <text x="175" y="170" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontWeight="700">
+                <rect x="70" y="100" width="205" height="125" fill="#1e3552" stroke="#38bdf8" strokeWidth="1.5" />
+                <rect x="64" y="92" width="217" height="10" fill="#94a3b8" />
+                <text x="172" y="164" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontWeight="700">
                   Roof: {formatIndianNumber(roofAreaM2)} m²
                 </text>
+                <text x="172" y="182" textAnchor="middle" fill="#94a3b8" fontSize="10">
+                  {(currentDay?.inflowLitres ?? 0) > 0
+                    ? `Inflow: +${formatIndianNumber(currentDay?.inflowLitres ?? 0)} L/day`
+                    : "Dry Day (0 L inflow)"}
+                </text>
+
                 {/* Downpipe + PopUp Filter */}
-                <polyline points="280,108 310,108 310,255 375,255" fill="none" stroke="#38bdf8" strokeWidth="4" />
-                <rect x="296" y="160" width="28" height="44" rx="4" fill="#0ea5e9" />
-                <text x="310" y="152" textAnchor="middle" fill="#7dd3fc" fontSize="10">
+                <polyline points="275,102 310,102 310,254 374,254" fill="none" stroke="#1e3a5f" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                <polyline
+                  points="275,102 310,102 310,254 374,254"
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth={(currentDay?.inflowLitres ?? 0) > 0 ? "4" : "2"}
+                  strokeDasharray={(currentDay?.inflowLitres ?? 0) > 0 ? "8 6" : undefined}
+                  className={(currentDay?.inflowLitres ?? 0) > 0 ? "anim-pipe-flow" : undefined}
+                />
+                <rect x="295" y="152" width="30" height="44" rx="4" fill="#0ea5e9" stroke="#e0f2fe" strokeWidth="1.2" />
+                <text x="310" y="144" textAnchor="middle" fill="#7dd3fc" fontSize="10" fontWeight="600">
                   KSCST Filter
                 </text>
-                {/* Underground Storage Sump with live fill */}
-                <rect x="375" y="248" width="110" height="84" fill="#081a2f" stroke="#38bdf8" strokeWidth="2" />
+
+                {/* Underground Storage Sump with live water level */}
+                <rect x="374" y="244" width="110" height="88" fill="#081a2f" stroke="#38bdf8" strokeWidth="2" />
                 <rect
-                  x="379"
-                  y={248 + 82 - Math.round((80 * (currentDay?.tankFillPct ?? 50)) / 100)}
+                  x="378"
+                  y={244 + 84 - Math.round((82 * (currentDay?.tankFillPct ?? 0)) / 100)}
                   width="102"
-                  height={Math.round((80 * (currentDay?.tankFillPct ?? 50)) / 100)}
+                  height={Math.round((82 * (currentDay?.tankFillPct ?? 0)) / 100)}
                   fill="#0ea5e9"
-                  opacity="0.82"
+                  opacity="0.86"
                 />
-                <text x="430" y="348" textAnchor="middle" fill="#7dd3fc" fontSize="11">
+                <text x="429" y="293" textAnchor="middle" fill="#f0f9ff" fontSize="12" fontWeight="700">
+                  {currentDay?.tankFillPct ?? 0}%
+                </text>
+                <text x="429" y="348" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontWeight="600">
                   Sump ({formatIndianNumber(design.recommendedTankLitres)} L)
                 </text>
-                {/* Overflow pipe to Precast Ring Well */}
-                <line x1="485" y1="262" x2="538" y2="262" stroke="#34d399" strokeWidth="3.5" />
-                <rect x="538" y="248" width="54" height="106" fill="#081a2f" stroke="#34d399" strokeWidth="2" strokeDasharray="6 3" />
-                <text x="565" y="368" textAnchor="middle" fill="#34d399" fontSize="11">
+
+                {/* Overflow Pipe from Sump (x=484, y=256) to Hollow Precast Ring Well (x=540, y=256) */}
+                <line x1="484" y1="256" x2="540" y2="256" stroke="#1e3a5f" strokeWidth="7" />
+                <line
+                  x1="484"
+                  y1="256"
+                  x2="540"
+                  y2="256"
+                  stroke={ringWellState.isOverflowing ? "#34d399" : "#2e5c52"}
+                  strokeWidth={ringWellState.isOverflowing ? "4" : "2"}
+                  strokeDasharray={ringWellState.isOverflowing ? "6 5" : undefined}
+                  className={ringWellState.isOverflowing ? "anim-pipe-flow" : undefined}
+                />
+                {ringWellState.isOverflowing && (
+                  <text x="512" y="246" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="700">
+                    OVERFLOW →
+                  </text>
+                )}
+
+                {/* Hollow Precast RCC Ring Recharge Well with LIVE Overflow Stream & Rising Water Level */}
+                <rect x="540" y="244" width="58" height="106" fill="#081a2f" stroke="#34d399" strokeWidth="2" />
+                {/* Live water column inside ring well */}
+                {ringWellState.fillPct > 0 && (
+                  <rect
+                    x="543"
+                    y={244 + 103 - Math.round((98 * ringWellState.fillPct) / 100)}
+                    width="52"
+                    height={Math.round((98 * ringWellState.fillPct) / 100)}
+                    fill="#10b981"
+                    opacity="0.82"
+                  />
+                )}
+                {/* Cascading waterfall jet entering ring well during active overflow */}
+                {ringWellState.isOverflowing && (
+                  <line
+                    x1="546"
+                    y1="256"
+                    x2="546"
+                    y2={244 + 103 - Math.round((98 * ringWellState.fillPct) / 100)}
+                    stroke="#6ee7b7"
+                    strokeWidth="3"
+                    strokeDasharray="5 4"
+                    className="anim-pipe-flow"
+                  />
+                )}
+                {/* Precast RCC ring joints */}
+                {[266, 288, 310, 332].map((ry) => (
+                  <line key={ry} x1="540" y1={ry} x2="598" y2={ry} stroke="#94a3b8" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="4 3" />
+                ))}
+                {/* Aquifer seepage waves below open bottom when water is infiltrating */}
+                {ringWellState.isPercolating && (
+                  <g fill="none" stroke="#34d399" strokeWidth="1.3" opacity="0.72">
+                    <path d="M546 356 Q569 364 592 356" />
+                    <path d="M538 364 Q569 374 600 364" opacity="0.45" />
+                  </g>
+                )}
+                <text x="569" y="302" textAnchor="middle" fill="#f0fdf4" fontSize="11" fontWeight="700">
+                  {ringWellState.fillPct}%
+                </text>
+                <text x="569" y="382" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">
                   Ring Well ({ringWellSpec?.designDepthM ?? 3} m)
+                  {ringWellState.isOverflowing ? ` · +${formatIndianNumber(ringWellState.todayOverflow)} L` : ""}
                 </text>
               </svg>
             )}
