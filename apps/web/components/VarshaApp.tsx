@@ -11,12 +11,13 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DigitalTwin3D } from "./DigitalTwin3D";
 import { IndiaColdMap } from "./IndiaColdMap";
+import { MarketplaceHub } from "./MarketplaceHub";
 import { RwhCalculator } from "./RwhCalculator";
 import { StepwellLoader } from "./StepwellLoader";
 
 export function VarshaApp() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [view, setView] = useState<"map" | "calculator" | "twin3d">("map");
+  const [view, setView] = useState<"map" | "calculator" | "twin3d" | "marketplace">("map");
   const [showLoader, setShowLoader] = useState(true);
   const [bundle, setBundle] = useState<IndiaMapBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -114,6 +115,16 @@ export function VarshaApp() {
               >
                 {messages.navTwin3d}
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedLiveProfile) setView("marketplace");
+                }}
+                disabled={!selectedLiveProfile}
+                className={`btn ${view === "marketplace" ? "btn-primary" : ""}`}
+              >
+                {messages.navMarketplace}
+              </button>
             </nav>
 
             <div className="seg-group" role="group" aria-label="Language switcher">
@@ -165,6 +176,7 @@ export function VarshaApp() {
               roofMaterial={sharedRoofMaterial}
               onChangeRoofMaterial={setSharedRoofMaterial}
               onOpenTwin3d={() => setView("twin3d")}
+              onOpenMarketplace={() => setView("marketplace")}
               onBackToMap={() => setView("map")}
             />
           ) : view === "twin3d" && selectedLiveProfile ? (
@@ -174,6 +186,14 @@ export function VarshaApp() {
               onSyncRoofAreaM2={setSharedRoofAreaM2}
               onOpenCalculator={() => setView("calculator")}
               onBackToMap={() => setView("map")}
+            />
+          ) : view === "marketplace" && selectedLiveProfile ? (
+            <MarketplaceHub
+              profile={selectedLiveProfile}
+              roofAreaM2={sharedRoofAreaM2}
+              roofMaterial={sharedRoofMaterial}
+              onBackToMap={() => setView("map")}
+              onOpenCalculator={() => setView("calculator")}
             />
           ) : null}
         </main>

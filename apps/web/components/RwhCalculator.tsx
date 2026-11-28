@@ -24,6 +24,7 @@ interface RwhCalculatorProps {
   roofMaterial: RoofMaterial;
   onChangeRoofMaterial: (m: RoofMaterial) => void;
   onOpenTwin3d: () => void;
+  onOpenMarketplace: () => void;
   onBackToMap: () => void;
 }
 
@@ -48,6 +49,7 @@ export function RwhCalculator({
   roofMaterial,
   onChangeRoofMaterial,
   onOpenTwin3d,
+  onOpenMarketplace,
   onBackToMap,
 }: RwhCalculatorProps) {
   const [areaUnit, setAreaUnit] = useState<"m2" | "sqft">("m2");
@@ -140,6 +142,13 @@ export function RwhCalculator({
             className="btn btn-outline no-print"
           >
             ⬡ Open 3D Twin
+          </button>
+          <button
+            type="button"
+            onClick={onOpenMarketplace}
+            className="btn btn-outline no-print"
+          >
+            ★ Get Verified Quotes →
           </button>
           <button
             type="button"

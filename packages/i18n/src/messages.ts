@@ -6,6 +6,7 @@ export interface UiMessages {
   navMap: string;
   navCalculator: string;
   navTwin3d: string;
+  navMarketplace: string;
   replayLoader: string;
   skipLoader: string;
   monsoonFact: string;
@@ -54,6 +55,7 @@ const EN: UiMessages = {
   navMap: "India Cold Map",
   navCalculator: "RWH Calculator",
   navTwin3d: "3D Digital Twin",
+  navMarketplace: "Marketplace",
   replayLoader: "Replay Loader",
   skipLoader: "Skip",
   monsoonFact: "Cited Monsoon Fact",
@@ -102,6 +104,7 @@ const HI: UiMessages = {
   navMap: "भारत कोल्ड मैप",
   navCalculator: "RWH कैलकुलेटर",
   navTwin3d: "3D डिजिटल ट्विन",
+  navMarketplace: "मार्केटप्लेस",
   replayLoader: "लोडर चलाएँ",
   skipLoader: "छोड़ें",
   monsoonFact: "प्रमाणित मानसून तथ्य",
@@ -150,6 +153,7 @@ const MR: UiMessages = {
   navMap: "भारत कोल्ड मॅप",
   navCalculator: "RWH कॅल्क्युलेटर",
   navTwin3d: "3D डिजिटल ट्विन",
+  navMarketplace: "मार्केटप्लेस",
   replayLoader: "लोडर पुन्हा पहा",
   skipLoader: "वगळा",
   monsoonFact: "प्रमाणित मान्सून माहिती",
