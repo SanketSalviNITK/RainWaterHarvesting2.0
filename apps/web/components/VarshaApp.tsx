@@ -1,7 +1,7 @@
 "use client";
 
 import type { RoofMaterial } from "@varsha/data-contracts";
-import { LOCALES, getMessages, type Locale } from "@varsha/i18n";
+import { LOCALES, getLocaleMeta, getMessages, type Locale } from "@varsha/i18n";
 import {
   resolveTalukaProfile,
   tupleToTalukaRecord,
@@ -10,6 +10,7 @@ import {
 } from "@varsha/map-kit";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DigitalTwin3D } from "./DigitalTwin3D";
+import { EcosystemHub } from "./EcosystemHub";
 import { IndiaColdMap } from "./IndiaColdMap";
 import { MarketplaceHub } from "./MarketplaceHub";
 import { RwhCalculator } from "./RwhCalculator";
@@ -17,7 +18,9 @@ import { StepwellLoader } from "./StepwellLoader";
 
 export function VarshaApp() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [view, setView] = useState<"map" | "calculator" | "twin3d" | "marketplace">("map");
+  const [view, setView] = useState<"map" | "calculator" | "twin3d" | "marketplace" | "ecosystem">(
+    "map",
+  );
   const [showLoader, setShowLoader] = useState(true);
   const [bundle, setBundle] = useState<IndiaMapBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -27,6 +30,7 @@ export function VarshaApp() {
   const [sharedRoofMaterial, setSharedRoofMaterial] = useState<RoofMaterial>("flat_rcc");
 
   const messages = useMemo(() => getMessages(locale), [locale]);
+  const localeMeta = useMemo(() => getLocaleMeta(locale), [locale]);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,7 +78,7 @@ export function VarshaApp() {
     <>
       <StepwellLoader visible={showLoader} onDismiss={handleDismissLoader} messages={messages} />
 
-      <div className="varsha-shell">
+      <div className="varsha-shell" dir={localeMeta.dir} lang={locale}>
         <header className="varsha-header no-print">
           <div className="brand-row">
             <div className="brand-mark" aria-hidden="true">
@@ -125,20 +129,34 @@ export function VarshaApp() {
               >
                 {messages.navMarketplace}
               </button>
+              <button
+                type="button"
+                onClick={() => setView("ecosystem")}
+                className={`btn ${view === "ecosystem" ? "btn-primary" : ""}`}
+              >
+                {messages.navEcosystem}
+              </button>
             </nav>
 
-            <div className="seg-group" role="group" aria-label="Language switcher">
-              {LOCALES.map((loc) => (
-                <button
-                  key={loc.code}
-                  type="button"
-                  onClick={() => setLocale(loc.code)}
-                  className={`btn ${locale === loc.code ? "btn-primary" : ""}`}
-                >
-                  {loc.nativeLabel}
-                </button>
-              ))}
-            </div>
+            {/* All-India Language Dropdown (English + all 22 Eighth-Schedule Indian Languages) */}
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <span style={{ fontSize: 12, color: "var(--muted-fg)" }} aria-hidden="true">
+                🌐
+              </span>
+              <select
+                aria-label="Select Indian language (English + 22 Eighth-Schedule languages)"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="text-input"
+                style={{ width: "auto", minWidth: 155, padding: "5px 8px", fontSize: 12 }}
+              >
+                {LOCALES.map((loc) => (
+                  <option key={loc.code} value={loc.code}>
+                    {loc.nativeLabel} {loc.code !== "en" ? `(${loc.label})` : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
 
             <button
               type="button"
@@ -195,6 +213,8 @@ export function VarshaApp() {
               onBackToMap={() => setView("map")}
               onOpenCalculator={() => setView("calculator")}
             />
+          ) : view === "ecosystem" ? (
+            <EcosystemHub onBackToMap={() => setView("map")} />
           ) : null}
         </main>
       </div>
