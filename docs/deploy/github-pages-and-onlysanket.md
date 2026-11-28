@@ -4,7 +4,7 @@
 Once `.github/workflows/deploy-pages.yml` finishes running on `main`, **Megh Map** is published statically at:
 
 - **Live App:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/`
-- **Public Open Impact JSON:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/api/v1/impact/`
+- **Public Open Impact JSON:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/data/impact-public.json`
 
 ## 2. Connecting Your Google Sheets Database
 Follow [`infra/google-sheets/README.md`](../../infra/google-sheets/README.md):

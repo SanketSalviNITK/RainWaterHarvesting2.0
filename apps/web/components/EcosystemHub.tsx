@@ -335,13 +335,13 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
                 {posting ? "Syncing…" : "Log Reading to Google Sheets →"}
               </button>
               <a
-                href={withBasePath("/api/v1/impact/")}
+                href={withBasePath("/data/impact-public.json")}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-outline"
                 style={{ textDecoration: "none", padding: "8px 12px" }}
               >
-                Open Public /api/v1/impact JSON ↗
+                Open Public Impact JSON ↗
               </a>
             </div>
 
@@ -399,8 +399,8 @@ export function EcosystemHub({ onBackToMap }: EcosystemHubProps) {
           <div className="card card-pad">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
               <h2 style={{ margin: 0, fontSize: 15 }}>Municipal Ward Compliance &amp; Recharge Impact</h2>
-              <a href={withBasePath("/api/v1/impact/")} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ textDecoration: "none" }}>
-                GET /api/v1/impact (Open JSON) ↗
+              <a href={withBasePath("/data/impact-public.json")} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ textDecoration: "none" }}>
+                Open Impact JSON Feed ↗
               </a>
             </div>
             <table className="data-table">

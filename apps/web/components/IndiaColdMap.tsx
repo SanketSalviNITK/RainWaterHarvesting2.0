@@ -677,7 +677,7 @@ export function IndiaColdMap({
                   display: "inline-block",
                 }}
               />
-              Data Pending (Phase 2+)
+              Data Pending (Phase 3+)
             </span>
           </div>
         </div>

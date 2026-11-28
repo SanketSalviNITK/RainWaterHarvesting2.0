@@ -1,0 +1,90 @@
+{
+  "apiVersion": "1.0",
+  "service": "Megh Map Open Impact Feed",
+  "consultancy": "https://onlysanket.in",
+  "privacyGuarantee": "DPDP Act 2023 k-anonymity applied (min 5 installations per unit; 1 sparse unit suppressed)",
+  "citations": {
+    "co2Factor": "CEA CO2 Baseline Database v20 (0.727 kg CO2/kWh @ 1.0 kWh/kL pumping)",
+    "groundwater": "CGWB National Compilation on Dynamic Ground Water Resources 2024 (IN-GRES)"
+  },
+  "totals": {
+    "installations": 1092,
+    "estLitresSaved": 134130000,
+    "estCo2KgSaved": 97512
+  },
+  "wards": [
+    {
+      "geoLevel": "ward",
+      "geoCode": "KA-BBMP-W082",
+      "label": "Bengaluru · Indiranagar / Domlur (Ward 82)",
+      "stateName": "Karnataka",
+      "periodMonth": "2026-10",
+      "installationCount": 184,
+      "compliantPct": 81,
+      "estLitresSaved": 16850000,
+      "estCo2KgSaved": 12250,
+      "groundwaterStage": "over_exploited"
+    },
+    {
+      "geoLevel": "ward",
+      "geoCode": "MH-PMC-W029",
+      "label": "Pune · Kothrud / Baner (PMC West)",
+      "stateName": "Maharashtra",
+      "periodMonth": "2026-10",
+      "installationCount": 236,
+      "compliantPct": 76,
+      "estLitresSaved": 21400000,
+      "estCo2KgSaved": 15558,
+      "groundwaterStage": "semi_critical"
+    },
+    {
+      "geoLevel": "ward",
+      "geoCode": "TN-GCC-W126",
+      "label": "Chennai · Mylapore / Adyar (Zone 9)",
+      "stateName": "Tamil Nadu",
+      "periodMonth": "2026-10",
+      "installationCount": 312,
+      "compliantPct": 91,
+      "estLitresSaved": 39600000,
+      "estCo2KgSaved": 28789,
+      "groundwaterStage": "over_exploited"
+    },
+    {
+      "geoLevel": "ward",
+      "geoCode": "RJ-JMC-W044",
+      "label": "Jaipur · Malviya Nagar / Vaishali",
+      "stateName": "Rajasthan",
+      "periodMonth": "2026-10",
+      "installationCount": 94,
+      "compliantPct": 62,
+      "estLitresSaved": 6180000,
+      "estCo2KgSaved": 4493,
+      "groundwaterStage": "over_exploited"
+    },
+    {
+      "geoLevel": "ward",
+      "geoCode": "GJ-SMC-W018",
+      "label": "Surat · Vesu / Athwa (SMC South-West)",
+      "stateName": "Gujarat",
+      "periodMonth": "2026-10",
+      "installationCount": 148,
+      "compliantPct": 74,
+      "estLitresSaved": 18900000,
+      "estCo2KgSaved": 13740,
+      "groundwaterStage": "safe"
+    },
+    {
+      "geoLevel": "ward",
+      "geoCode": "KL-KMC-W035",
+      "label": "Kochi · Edappally / Kakkanad",
+      "stateName": "Kerala",
+      "periodMonth": "2026-10",
+      "installationCount": 118,
+      "compliantPct": 84,
+      "estLitresSaved": 31200000,
+      "estCo2KgSaved": 22682,
+      "groundwaterStage": "safe"
+    }
+  ],
+  "csrPriorityProjectsCount": 3
+}
