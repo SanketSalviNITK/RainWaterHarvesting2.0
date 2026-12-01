@@ -8,17 +8,20 @@ import {
   type IndiaMapBundle,
   type LiveTalukaProfile,
 } from "@varsha/map-kit";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DigitalTwin3D } from "./DigitalTwin3D";
 import { EcosystemHub } from "./EcosystemHub";
 import { IndiaColdMap } from "./IndiaColdMap";
 import { MarketplaceHub } from "./MarketplaceHub";
 import { RwhCalculator } from "./RwhCalculator";
 import { StepwellLoader } from "./StepwellLoader";
+import { loadLocaleDictionary, observeAndTranslateDom } from "../lib/page-translator";
 import { isGoogleSheetsConnected, withBasePath } from "../lib/sheets-db";
 
 export function VarshaApp() {
   const [locale, setLocale] = useState<Locale>("en");
+  const [translating, setTranslating] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const [view, setView] = useState<"map" | "calculator" | "twin3d" | "marketplace" | "ecosystem">(
     "map",
   );
@@ -48,7 +51,57 @@ export function VarshaApp() {
     if (params.get("noloader") === "1") {
       setShowLoader(false);
     }
+    const langParam = params.get("lang");
+    if (langParam && LOCALES.some((l) => l.code === langParam)) {
+      setLocale(langParam as Locale);
+    } else {
+      try {
+        const saved = window.localStorage.getItem("meghmap_locale");
+        if (saved && LOCALES.some((l) => l.code === saved)) {
+          setLocale(saved as Locale);
+        }
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+    }
   }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("meghmap_locale", locale);
+    } catch {
+      // Ignore storage errors
+    }
+    document.documentElement.lang = locale;
+    document.documentElement.dir = localeMeta.dir;
+
+    let cancelled = false;
+    let disconnect: (() => void) | null = null;
+
+    if (locale === "en") {
+      setTranslating(false);
+      if (rootRef.current) {
+        disconnect = observeAndTranslateDom(rootRef.current, null);
+      }
+      return () => {
+        if (disconnect) disconnect();
+      };
+    }
+
+    setTranslating(true);
+    void loadLocaleDictionary(locale).then((dict) => {
+      if (cancelled) return;
+      setTranslating(false);
+      if (rootRef.current) {
+        disconnect = observeAndTranslateDom(rootRef.current, dict);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      if (disconnect) disconnect();
+    };
+  }, [locale, localeMeta.dir]);
 
   useEffect(() => {
     let cancelled = false;
@@ -93,10 +146,10 @@ export function VarshaApp() {
   }, []);
 
   return (
-    <>
+    <div ref={rootRef} dir={localeMeta.dir} lang={locale}>
       <StepwellLoader visible={showLoader} onDismiss={handleDismissLoader} messages={messages} />
 
-      <div className="varsha-shell" dir={localeMeta.dir} lang={locale}>
+      <div className="varsha-shell">
         <header className="varsha-header no-print">
           <div className="brand-row">
             <div className="brand-mark" aria-hidden="true">
@@ -157,11 +210,15 @@ export function VarshaApp() {
             </nav>
 
             {/* All-India Language Dropdown (English + all 22 Eighth-Schedule Indian Languages) */}
-            <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <label
+              data-no-translate="true"
+              style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+            >
               <span style={{ fontSize: 12, color: "var(--muted-fg)" }} aria-hidden="true">
-                🌐
+                {translating ? "⏳" : "🌐"}
               </span>
               <select
+                data-no-translate="true"
                 aria-label="Select Indian language (English + 22 Eighth-Schedule languages)"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value as Locale)}
@@ -287,6 +344,6 @@ export function VarshaApp() {
           </div>
         </footer>
       </div>
-    </>
+    </div>
   );
 }
