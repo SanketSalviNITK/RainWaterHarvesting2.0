@@ -54,5 +54,6 @@ Thumbs.db
 npm-debug.log*
 pnpm-debug.log*
 
-# Rendered promotional video binaries (kept locally, documented in assets/promo/README.md)
+# Rendered promotional video & 3D rig binaries (kept locally, documented in assets/promo/README.md)
 assets/promo/*.mp4
+assets/promo/*.glb
