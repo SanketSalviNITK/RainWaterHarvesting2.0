@@ -3,8 +3,8 @@
 ## 1. Live GitHub Pages URL
 Once `.github/workflows/deploy-pages.yml` finishes running on `main`, **Megh Map** is published statically at:
 
-- **Live App:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/`
-- **Public Open Impact JSON:** `https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/data/impact-public.json`
+- **Live App:** `https://meghmap.onlysanket.in/`
+- **Public Open Impact JSON:** `https://meghmap.onlysanket.in/data/impact-public.json`
 
 ## 2. Connecting Your Google Sheets Database
 Follow [`infra/google-sheets/README.md`](../../infra/google-sheets/README.md):
@@ -23,7 +23,7 @@ Drop this clean card snippet into the **Consultancy** section of `onlysanket.in`
     explainable RWH calculator, 3D building digital twin, and verified installer directory.
   </p>
   <a
-    href="https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/"
+    href="https://meghmap.onlysanket.in/"
     target="_blank"
     rel="noopener noreferrer"
   >

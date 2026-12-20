@@ -35,7 +35,8 @@ jobs:
 
       - name: Build static export for GitHub Pages
         env:
-          NEXT_PUBLIC_BASE_PATH: /RainWaterHarvesting2.0
+          # Served at the root of the custom domain meghmap.onlysanket.in, so no base path.
+          NEXT_PUBLIC_BASE_PATH: ""
           NEXT_PUBLIC_GSHEETS_WEBAPP_URL: ${{ vars.NEXT_PUBLIC_GSHEETS_WEBAPP_URL }}
         run: pnpm build
 

@@ -1,6 +1,6 @@
 # Megh Map (RainWaterHarvesting2.0)
 
-> **Live GitHub Pages App:** https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/  
+> **Live GitHub Pages App:** https://meghmap.onlysanket.in/  
 > **Consultancy:** [onlysanket.in](https://onlysanket.in)  
 > **Internal Workspace Scope:** `@varsha/*` (kept stable for zero package-import churn; all user-facing surfaces are branded **Megh Map**).
 
